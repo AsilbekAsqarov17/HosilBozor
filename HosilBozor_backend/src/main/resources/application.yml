@@ -34,6 +34,9 @@ hosil:
     codes-per-phone-per-hour: 5
     # Many phones on one mobile network can share an address, so keep this well above one person's use.
     codes-per-address-per-hour: 100
+  telegram:
+    # Set HOSIL_TELEGRAM_TOKEN to send sign-in codes through Telegram.
+    gateway-url: https://gatewayapi.telegram.org
   orders:
     # A starting guess, to test in the trial.
     answer-within: 24h

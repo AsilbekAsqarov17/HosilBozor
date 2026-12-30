@@ -32,7 +32,7 @@ class SignInTest extends ApiTest {
     void firstSignInCreatesOneAccountThatIsKept() {
         String phone = newPhone();
         assertThat(request("998 " + phone.substring(4, 6) + " " + phone.substring(6)).status()).isEqualTo(202);
-        Answer first = verify(phone, sms.codeFor(phone));
+        Answer first = verify(phone, sender.codeFor(phone));
         assertThat(first.status()).isEqualTo(200);
         Answer me = get("/me", first.text("accessToken"));
         assertThat(me.text("phone")).isEqualTo(phone);
@@ -46,21 +46,21 @@ class SignInTest extends ApiTest {
     void codeWorksOnceAndExpires() {
         String phone = newPhone();
         request(phone);
-        String code = sms.codeFor(phone);
+        String code = sender.codeFor(phone);
         assertThat(verify(phone, code).status()).isEqualTo(200);
         assertThat(verify(phone, code).code()).isEqualTo("invalid_code");
 
         clock.forward(Duration.ofMinutes(2));
         request(phone);
         clock.forward(Duration.ofMinutes(6));
-        assertThat(verify(phone, sms.codeFor(phone)).code()).isEqualTo("invalid_code");
+        assertThat(verify(phone, sender.codeFor(phone)).code()).isEqualTo("invalid_code");
     }
 
     @Test
     void wrongAttemptsAreCountedAndThenBlocked() {
         String phone = newPhone();
         request(phone);
-        String code = sms.codeFor(phone);
+        String code = sender.codeFor(phone);
         for (int i = 0; i < 5; i++) {
             assertThat(verify(phone, wrong(code)).code()).isEqualTo("invalid_code");
         }
@@ -100,6 +100,18 @@ class SignInTest extends ApiTest {
                     .map(future -> future.resultNow()).toList();
             assertThat(results).containsOnlyOnce(202);
         }
+    }
+
+    @Test
+    void failedSendingStillCountsTowardsTheLimits() {
+        String phone = newPhone();
+        sender.failFor = phone;
+        Answer failed = request(phone);
+        sender.failFor = null;
+        assertThat(failed.status()).isEqualTo(503);
+        assertThat(failed.text("message")).startsWith("Kod yuborilmadi");
+        assertThat(request(phone).code()).isEqualTo("code_requested_too_soon");
+        assertThat(verify(phone, sender.codeFor(phone)).status()).as("the code arrived after all").isEqualTo(200);
     }
 
     @Test
@@ -144,7 +156,7 @@ class SignInTest extends ApiTest {
         String phone = newPhone();
         String token = signIn(phone).text("refreshToken");
         assertThat(db.sql("SELECT code_hash FROM sign_in_code WHERE phone = :p").param("p", phone)
-                .query(String.class).single()).isNotEqualTo(sms.codeFor(phone));
+                .query(String.class).single()).isNotEqualTo(sender.codeFor(phone));
         assertThat(db.sql("SELECT count(*) FROM refresh_token WHERE token_hash = :t").param("t", token)
                 .query(Integer.class).single()).isZero();
     }

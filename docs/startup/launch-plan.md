@@ -8,9 +8,9 @@ Status: Proposed. Steps have no dates because the team size and budget are not k
 2. Choose one region and three to five products.
 3. Agree the documents in this folder.
 4. Build the new backend and app: accounts, farms and listings first.
-5. Build direct bulk orders, photos, SMS codes, notifications and staff admin.
+5. Build direct bulk orders, photos, sign-in codes, notifications and staff admin.
 6. Test on several real Android phones and on slow connections.
-7. Run a closed trial with invited farmers and buyers.
+7. Run a closed trial with invited farmers and buyers. Check first that each of them uses Telegram.
 8. Fix the main problems, then open to the chosen region.
 9. Decide on online payment and the next region.
 
@@ -34,5 +34,5 @@ Personal developer accounts created after 13 November 2023 must run a closed tes
 ## Information still needed
 
 - Who is on the team, and what does each person do?
-- What budget is available for hosting, SMS and app store accounts?
+- What budget is available for hosting, sign-in codes and app store accounts?
 - Who will handle farm verification and support during the trial?

@@ -6,7 +6,7 @@ The mobile app uses JSON over HTTPS under `/api/v1`. The backend will generate a
 
 | Method and path | Use | Who |
 | --- | --- | --- |
-| `POST /auth/otp/request` | Request an SMS code | Anyone, limited |
+| `POST /auth/otp/request` | Request a code in Telegram | Anyone, limited |
 | `POST /auth/otp/verify` | Exchange the code for tokens | Anyone, limited |
 | `POST /auth/token/refresh`, `POST /auth/logout` | Session | Signed in |
 | `GET, PATCH /me` | See or change the profile | Signed in |
@@ -44,6 +44,7 @@ Staff use these paths until the staff admin is built:
 - `POST /orders` sends the price the buyer saw. If it has changed, the answer is `price_changed`.
 - `PATCH /listings/{id}` needs the listing's `version` when it changes `availableKg`. If stock or details changed since, the answer is `conflict` and the app reloads the listing.
 - Lists are returned in pages.
+- If `POST /auth/otp/request` answers `telegram_not_found`, the number cannot get codes in Telegram. If it answers `code_not_sent`, the person can try again after a minute.
 - The server calculates every total.
 - The app sends `Accept-Language: uz` or `ru`.
 

@@ -14,7 +14,7 @@ The first version succeeds when a business can find produce, order it in bulk an
 
 ## Included
 
-1. Sign in with a phone number and a code sent by SMS.
+1. Sign in with a phone number and a code sent in Telegram. SMS is added as a backup before the public launch.
 2. One account that can both buy and sell.
 3. A farm profile with name, region, district and pickup point.
 4. Listings with photos, price per kg, available quantity, minimum order and harvest time.

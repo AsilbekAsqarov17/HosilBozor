@@ -18,6 +18,7 @@
 | 14 | Require the newest listing version to change its stock | Agreed, 30 December 2026 | A farmer's old screen could overwrite stock reserved by an order |
 | 15 | Refuse orders from a person's own farm | Agreed, 30 December 2026 | Prevents made-up orders and reviews |
 | 16 | Allow 10 unanswered orders per person | Agreed, 30 December 2026 | Nobody can lock up stock for free. Test the number in the trial |
+| 17 | Send sign-in codes through Telegram Gateway, and add SMS as a backup before the public launch | Agreed, 30 December 2026 | Asilbek's direction. It costs less than SMS, and nobody has to start a bot |
 
 The earlier repository has its own [decision register](https://github.com/AsilbekAsqarov17/Hosil_Backend/blob/feature/bozor-order-flow/docs/decision_register.md). Where it differs, this page applies to Hosil Bozor.
 

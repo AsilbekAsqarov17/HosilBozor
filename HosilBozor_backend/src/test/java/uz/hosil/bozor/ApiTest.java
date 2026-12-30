@@ -20,6 +20,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.web.servlet.MockMvc;
@@ -27,7 +28,8 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
-import uz.hosil.bozor.identity.SmsSender;
+import uz.hosil.bozor.identity.CodeSender;
+import uz.hosil.bozor.shared.ApiException;
 
 /** Runs the whole backend against a real PostgreSQL database in Docker. */
 @SpringBootTest(properties = {
@@ -54,18 +56,22 @@ abstract class ApiTest {
         }
 
         @Bean
-        FakeSms sms() {
-            return new FakeSms();
+        FakeSender sender() {
+            return new FakeSender();
         }
     }
 
-    static class FakeSms implements SmsSender {
+    static class FakeSender implements CodeSender {
 
         private final Map<String, String> codes = new ConcurrentHashMap<>();
+        volatile String failFor;
 
         @Override
-        public void send(String phone, String text) {
-            codes.put(phone, text.substring(text.length() - 6));
+        public void send(String phone, String code) {
+            codes.put(phone, code);
+            if (phone.equals(failFor)) {
+                throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "code_not_sent");
+            }
         }
 
         String codeFor(String phone) {
@@ -121,7 +127,7 @@ abstract class ApiTest {
     @Autowired
     JdbcClient db;
     @Autowired
-    FakeSms sms;
+    FakeSender sender;
     @Autowired
     TestClock clock;
 
@@ -176,7 +182,7 @@ abstract class ApiTest {
 
     Answer signIn(String phone) {
         post("/auth/otp/request", null, Map.of("phone", phone));
-        return post("/auth/otp/verify", null, Map.of("phone", phone, "code", sms.codeFor(phone)));
+        return post("/auth/otp/verify", null, Map.of("phone", phone, "code", sender.codeFor(phone)));
     }
 
     String newUser() {

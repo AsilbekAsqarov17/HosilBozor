@@ -11,10 +11,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-import uz.hosil.bozor.identity.SmsSender;
 import uz.hosil.bozor.shared.ApiException;
 
-/** Creates and checks the six-digit codes sent by SMS. Only the newest code for a phone works. */
+/** Creates and checks the six-digit sign-in codes. Only the newest code for a phone works. */
 @Component
 class SignInCodes {
 
@@ -23,21 +22,20 @@ class SignInCodes {
 
     private final JdbcClient db;
     private final Hashes hashes;
-    private final SmsSender sms;
     private final AuthProperties properties;
     private final Clock clock;
     private final SecureRandom random = new SecureRandom();
 
-    SignInCodes(JdbcClient db, Hashes hashes, SmsSender sms, AuthProperties properties, Clock clock) {
+    SignInCodes(JdbcClient db, Hashes hashes, AuthProperties properties, Clock clock) {
         this.db = db;
         this.hashes = hashes;
-        this.sms = sms;
         this.properties = properties;
         this.clock = clock;
     }
 
+    /** Saves a new code and returns it. The request counts towards the limits even if sending it fails later. */
     @Transactional
-    void send(String phone, String address) {
+    String create(String phone, String address) {
         // One request at a time per address and per phone, so parallel requests cannot pass the limits.
         lock("address:" + address);
         lock("phone:" + phone);
@@ -63,7 +61,7 @@ class SignInCodes {
                 .param("now", now.atOffset(ZoneOffset.UTC))
                 .param("expires", now.plus(properties.codeTtl()).atOffset(ZoneOffset.UTC))
                 .update();
-        sms.send(phone, "Hosil Bozor: " + code);
+        return code;
     }
 
     /** Must run in a transaction that keeps its changes when this throws, so wrong attempts are counted. */

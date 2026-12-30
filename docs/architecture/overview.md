@@ -11,7 +11,7 @@ flowchart LR
     Admin --- API
     API --> DB[(PostgreSQL)]
     API --> Files[Photo storage]
-    API --> SMS[SMS provider]
+    API --> Codes[Sign-in codes: Telegram Gateway]
     API --> Push[Push notifications]
 ```
 
@@ -24,6 +24,7 @@ flowchart LR
 | Database | PostgreSQL with Flyway | Reliable transactions, with every database change recorded |
 | Staff admin | Thymeleaf, inside the backend | No separate web app to build and host |
 | Photos | S3-compatible storage | Keeps large files out of the database |
+| Sign-in codes | Telegram Gateway, with SMS later | Low cost, and no bot to start |
 | Push | Firebase Cloud Messaging | Covers Android and iPhone |
 | Local setup | Docker Compose | Starts the backend and database together |
 | Tests | JUnit and Testcontainers | Checks orders and stock against a real PostgreSQL database |
@@ -54,7 +55,7 @@ The backend is written new. The earlier [Hosil_Backend](https://github.com/Asilb
 | Locks stock while an order is placed | Allow direct bulk orders without a negotiated offer |
 | Uses a key to stop repeated orders | Link orders to a buyer business, not only a person |
 | Keeps a history of every order state | Do not end a reservation at a payment deadline, because people pay on handover |
-| Tests against PostgreSQL | Send sign-in codes by SMS, not only Telegram |
+| Tests against PostgreSQL | Send sign-in codes through Telegram Gateway, so nobody has to start a bot |
 | | Leave out leasing, crop diagnosis and online payment |
 
 For the app, check these earlier Flutter packages one by one: `hosil_design_system`, `hosil_shared_models` and `hosil_api_client`. The API package will need changes for the new backend.
@@ -82,7 +83,7 @@ Hosting is not chosen. Where personal data may be stored is still [a legal quest
 ## Security basics
 
 - Never copy secrets from the earlier repositories. Replace any that were ever committed.
-- SMS codes expire after a few minutes, are stored only as hashes and have a limit on attempts and requests.
+- Sign-in codes expire after a few minutes, are stored only as hashes and have a limit on attempts and requests.
 - Every request checks that the person owns the farm, listing or order.
 - Phone numbers are hidden until an order links the buyer and farmer.
 - Secrets stay in environment variables and are never committed.

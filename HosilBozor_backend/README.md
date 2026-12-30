@@ -13,7 +13,7 @@ docker compose up -d
 
 On Mac or Linux, use `./mvnw` in place of `.\mvnw.cmd`. Then open http://localhost:8080/api/v1/categories to check that it works.
 
-No SMS is sent on your computer. The sign-in code appears in the backend's log.
+No message is sent from your computer. The sign-in code appears in the backend's log. To try real Telegram codes, set `HOSIL_TELEGRAM_TOKEN` before starting. Codes to your own Telegram number are free.
 
 To try staff actions, sign in once, change your role, then sign in again:
 
@@ -46,6 +46,6 @@ Classes in an `internal` package belong to that module alone. A test fails if an
 ## Before running on a server
 
 - Set `HOSIL_DB_URL`, `HOSIL_DB_USER`, `HOSIL_DB_PASSWORD` and `HOSIL_AUTH_SECRET`. The secret must be random and at least 32 bytes long.
-- Add an `SmsSender` for the chosen SMS provider. Without one, the backend does not start outside the `local` profile.
+- Set `HOSIL_TELEGRAM_TOKEN` to the token from [Telegram Gateway](https://gateway.telegram.org), and add funds there. Without it, the backend does not start outside the `local` profile. For SMS, add another `CodeSender`.
 - Behind a proxy, set `server.forward-headers-strategy` so limits use each person's own address, and make sure the proxy replaces any forwarded headers people send.
 - Add a second sign-in step for staff. It is not built yet.
