@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: hosil-bozor
+  datasource:
+    url: ${HOSIL_DB_URL}
+    username: ${HOSIL_DB_USER}
+    password: ${HOSIL_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  messages:
+    basename: messages
+    encoding: UTF-8
+    fallback-to-system-locale: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+hosil:
+  auth:
+    secret: ${HOSIL_AUTH_SECRET}
+    access-token-ttl: 15m
+    refresh-token-ttl: 30d
+    refresh-retry-window: 60s
+    code-ttl: 5m
+    code-max-attempts: 5
+    code-resend-after: 60s
+    codes-per-phone-per-hour: 5
+    # Many phones on one mobile network can share an address, so keep this well above one person's use.
+    codes-per-address-per-hour: 100

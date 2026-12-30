@@ -1,6 +1,6 @@
 # Scope of the first version
 
-Status: Proposed
+Status: Agreed, 30 December 2026
 
 The first version succeeds when a business can find produce, order it in bulk and receive it from a farmer without outside help.
 

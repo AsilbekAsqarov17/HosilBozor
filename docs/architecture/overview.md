@@ -1,6 +1,6 @@
 # Architecture overview
 
-Status: Proposed. Asilbek chose a new Java backend and a Flutter app on 30 December 2026. The details below are proposals.
+Status: Agreed, 30 December 2026
 
 Hosil Bozor is one mobile app, one new backend and one database. The backend is divided into modules, so Logistics and Farm can connect later without a rewrite.
 

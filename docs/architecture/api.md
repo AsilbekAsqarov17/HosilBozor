@@ -1,6 +1,6 @@
 # API
 
-Status: Proposed for the new backend
+Status: Agreed, 30 December 2026
 
 The mobile app uses JSON over HTTPS under `/api/v1`. The backend will generate an OpenAPI description, which becomes the exact reference.
 
@@ -15,6 +15,7 @@ The mobile app uses JSON over HTTPS under `/api/v1`. The backend will generate a
 | `GET /categories` | List product categories | Anyone |
 | `GET /listings`, `GET /listings/{id}` | Search, filter and see produce | Anyone |
 | `POST /listings`, `PATCH /listings/{id}` | Add or change produce | Farm member |
+| `GET /me/farms`, `GET /farms/{id}/listings` | My farms and all their listings | Farm member |
 | `POST /listings/{id}/photos` | Add a photo | Farm member |
 | `POST /orders` | Place a direct bulk order | Business owner |
 | `GET /orders`, `GET /orders/{id}` | My orders, as buyer or seller | Its buyer or farm |
@@ -25,6 +26,16 @@ The mobile app uses JSON over HTTPS under `/api/v1`. The backend will generate a
 | `POST /orders/{id}/review` | Rate the farm | Buyer |
 | `POST /orders/{id}/complaints` | Report a problem | Buyer or farm |
 | `POST /devices` | Register for push notifications | Signed in |
+
+Staff use these paths until the staff admin is built:
+
+| Method and path | Use |
+| --- | --- |
+| `GET /staff/farms?status=PENDING` | Farms waiting for review |
+| `POST /staff/farms/{id}/verify`, `POST /staff/farms/{id}/reject` | Review a farm |
+| `POST /staff/listings/{id}/hide`, `POST /staff/listings/{id}/unhide` | Hide or return a listing |
+
+**Built so far:** sign-in, profile, farms, categories, listings and the staff paths above. Photos, businesses, orders and notifications are next.
 
 ## Rules
 

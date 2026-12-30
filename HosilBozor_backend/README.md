@@ -1,3 +1,48 @@
 # Hosil Bozor backend
 
-No code yet. See [the architecture overview](../docs/architecture/overview.md).
+Java 25, Spring Boot and PostgreSQL. This first part has phone sign-in, farms, produce listings and search.
+
+## Run it on your computer
+
+You need [JDK 25](https://adoptium.net/) and [Docker Desktop](https://www.docker.com/products/docker-desktop/). Run these in this folder:
+
+```
+docker compose up -d
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
+```
+
+On Mac or Linux, use `./mvnw` in place of `.\mvnw.cmd`. Then open http://localhost:8080/api/v1/categories to check that it works.
+
+No SMS is sent on your computer. The sign-in code appears in the backend's log.
+
+To try staff actions, sign in once, change your role, then sign in again:
+
+```
+docker compose exec postgres psql -U hosil -d hosil_bozor -c "UPDATE app_user SET role = 'STAFF' WHERE phone = '+998901234567'"
+```
+
+## Test it
+
+```
+.\mvnw.cmd test
+```
+
+Docker must be running, because the tests use a real PostgreSQL database.
+
+## Where things are
+
+| Package | Holds |
+| --- | --- |
+| `identity` | People, sign-in codes, sessions and access rules |
+| `farm` | Farms, members and staff review |
+| `catalog` | Categories, listings and search |
+| `shared` | Errors, regions and other small helpers |
+
+Classes in an `internal` package belong to that module alone. A test fails if another module uses them. Database changes go in new files under `src/main/resources/db/migration`. Never edit a file that has already run on a server.
+
+## Before running on a server
+
+- Set `HOSIL_DB_URL`, `HOSIL_DB_USER`, `HOSIL_DB_PASSWORD` and `HOSIL_AUTH_SECRET`. The secret must be random and at least 32 bytes long.
+- Add an `SmsSender` for the chosen SMS provider. Without one, the backend does not start outside the `local` profile.
+- Behind a proxy, set `server.forward-headers-strategy` so limits use each person's own address, and make sure the proxy replaces any forwarded headers people send.
+- Add a second sign-in step for staff. It is not built yet.

@@ -2,11 +2,11 @@
 
 | Document | Answers | Status |
 | --- | --- | --- |
-| [Scope](product/scope.md) | What the first version does and leaves out | Proposed |
+| [Scope](product/scope.md) | What the first version does and leaves out | Agreed |
 | [User flows](product/user-flows.md) | How buyers, farmers and staff move through the app | Proposed |
-| [Architecture overview](architecture/overview.md) | Which parts exist and how Hosil apps connect | Proposed |
-| [Data model](architecture/data-model.md) | What is stored and which rules protect it | Proposed |
-| [API](architecture/api.md) | What the mobile app can ask the backend | Proposed |
+| [Architecture overview](architecture/overview.md) | Which parts exist and how Hosil apps connect | Agreed |
+| [Data model](architecture/data-model.md) | What is stored and which rules protect it | Agreed |
+| [API](architecture/api.md) | What the mobile app can ask the backend | Agreed |
 | [Decisions](architecture/decisions.md) | What was chosen, and why | Mixed |
 | [Design system](design/design-system.md) | Colors, type, components and wording | Proposed |
 | [Business overview](startup/business-overview.md) | Problem, customers, competitors and income options | Proposed |

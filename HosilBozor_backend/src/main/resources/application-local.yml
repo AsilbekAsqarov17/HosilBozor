@@ -1,0 +1,10 @@
+# For development on your own computer only. Never use these values on a server.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/hosil_bozor
+    username: hosil
+    password: hosil_local
+
+hosil:
+  auth:
+    secret: local-development-only-secret-change-on-servers

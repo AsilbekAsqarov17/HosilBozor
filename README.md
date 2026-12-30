@@ -8,4 +8,4 @@ Hosil Bozor is a mobile marketplace where farmers sell produce in bulk to shops,
 | `HosilBozor_frontend` | Mobile app for Android and iPhone |
 | `docs` | Product, architecture, design and startup documents |
 
-App coding starts once the documents marked "Proposed" in [docs](docs/README.md) are agreed.
+The backend is being built first. See [how to run it](HosilBozor_backend/README.md), and [the documents](docs/README.md) for what is agreed and what is still open.

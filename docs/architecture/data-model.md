@@ -1,6 +1,6 @@
 # Data model
 
-Status: Proposed for the new backend
+Status: Agreed, 30 December 2026
 
 ```mermaid
 erDiagram
@@ -23,7 +23,9 @@ An order covers one listing in the first version. A buyer who needs two products
 
 | Table | Main fields |
 | --- | --- |
-| `app_user` | id, phone, name, language, is_active |
+| `app_user` | id, phone, name, language, role, active |
+| `sign_in_code` | id, phone, hashed code, attempts, expiry |
+| `refresh_token` | id, person, session, hashed token, expiry |
 | `business` | id, owner, name, type, region, address |
 | `farm` | id, name, region, district, pickup point, verification state |
 | `farm_member` | farm, user, role |
