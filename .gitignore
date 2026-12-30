@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist
+
+# Java
+target/
+.gradle/
+*.class
+*.log
+hs_err_pid*
+/HosilBozor_backend/uploads/
+
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+
+# Node
+node_modules/
+
+# Editors and system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

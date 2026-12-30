@@ -1,0 +1,45 @@
+# API
+
+Status: Proposed for the new backend
+
+The mobile app uses JSON over HTTPS under `/api/v1`. The backend will generate an OpenAPI description, which becomes the exact reference.
+
+| Method and path | Use | Who |
+| --- | --- | --- |
+| `POST /auth/otp/request` | Request an SMS code | Anyone, limited |
+| `POST /auth/otp/verify` | Exchange the code for tokens | Anyone, limited |
+| `POST /auth/token/refresh`, `POST /auth/logout` | Session | Signed in |
+| `GET, PATCH /me` | See or change the profile | Signed in |
+| `/businesses` | Buyer business profiles | Owner |
+| `POST /farms`, `GET, PATCH /farms/{id}` | Farm profile | Anyone to see, members to change |
+| `GET /categories` | List product categories | Anyone |
+| `GET /listings`, `GET /listings/{id}` | Search, filter and see produce | Anyone |
+| `POST /listings`, `PATCH /listings/{id}` | Add or change produce | Farm member |
+| `POST /listings/{id}/photos` | Add a photo | Farm member |
+| `POST /orders` | Place a direct bulk order | Business owner |
+| `GET /orders`, `GET /orders/{id}` | My orders, as buyer or seller | Its buyer or farm |
+| `POST /orders/{id}/accept`, `POST /orders/{id}/decline` | Answer an order | Farm |
+| `POST /orders/{id}/cancel` | Cancel with a reason | Buyer or farm |
+| `POST /orders/{id}/ready`, `POST /orders/{id}/dispatch` | Mark ready for pickup or on the way | Farm |
+| `POST /orders/{id}/receive` | Confirm receipt | Buyer |
+| `POST /orders/{id}/review` | Rate the farm | Buyer |
+| `POST /orders/{id}/complaints` | Report a problem | Buyer or farm |
+| `POST /devices` | Register for push notifications | Signed in |
+
+## Rules
+
+- State changes use named actions. The app cannot set an order's state directly.
+- `POST /orders` needs an `Idempotency-Key` header, so a repeated request creates one order.
+- Lists are returned in pages.
+- The server calculates every total.
+- The app sends `Accept-Language: uz` or `ru`.
+
+Errors have a fixed code for the app and a message for the person:
+
+```json
+{
+  "code": "not_enough_stock",
+  "message": "Only 300 kg is left.",
+  "fields": {}
+}
+```
