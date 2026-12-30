@@ -2,7 +2,7 @@
 
 Status: Proposed
 
-This page matches the clickable screens. The earlier Hosil design system uses Inter and a brighter green, `#2E7D32`. Choose one look before building screens, because all Hosil apps will share it.
+The main green and the typeface are agreed, and come from the earlier Hosil design system. All Hosil apps share them. The clickable screens still show an older, darker green and the Onest typeface. Follow them for layout, and this page for color and type.
 
 The app should feel clear and practical. Produce, price, quantity and location come before decoration.
 
@@ -10,7 +10,7 @@ The app should feel clear and practical. Produce, price, quantity and location c
 
 | Name | Value | Use |
 | --- | --- | --- |
-| Field green | `#0F5B3A` | Main buttons, selected tab, market header |
+| Hosil green | `#2E7D32` | Main buttons, selected tab, market header |
 | Ink | `#16211B` | Main text |
 | Quiet text | `#55645B` | Supporting text |
 | Leaf wash | `#EEF4EF` | Grouped details |
@@ -23,9 +23,11 @@ The app should feel clear and practical. Produce, price, quantity and location c
 
 Color never carries meaning alone. A status always has words.
 
+Text on Hosil green is white. Text on the selected wash is Ink, because green on it is slightly too faint for small text. On a green background the focus outline is white, because Apricot does not stand out enough there.
+
 ## Type and spacing
 
-The typeface is Onest, which supports Latin and Cyrillic.
+The typeface is Inter, which supports Latin and Cyrillic.
 
 | Style | Size | Weight |
 | --- | --- | --- |
