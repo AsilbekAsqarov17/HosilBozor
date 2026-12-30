@@ -32,7 +32,8 @@ import uz.hosil.bozor.identity.SmsSender;
 /** Runs the whole backend against a real PostgreSQL database in Docker. */
 @SpringBootTest(properties = {
         "hosil.auth.secret=test-secret-that-is-longer-than-32-bytes",
-        "hosil.auth.codes-per-address-per-hour=30"})
+        "hosil.auth.codes-per-address-per-hour=30",
+        "hosil.orders.expiry-check-every=100ms"})
 @AutoConfigureMockMvc
 @Import(ApiTest.Setup.class)
 abstract class ApiTest {
@@ -146,6 +147,11 @@ abstract class ApiTest {
     }
 
     Answer call(HttpMethod method, String path, String token, Object body, String language, String address) {
+        return call(method, path, token, body, language, address, Map.of());
+    }
+
+    Answer call(HttpMethod method, String path, String token, Object body, String language, String address,
+                Map<String, String> headers) {
         try {
             MockHttpServletRequestBuilder request = request(method, java.net.URI.create("/api/v1" + path))
                     .header("Accept-Language", language)
@@ -153,6 +159,7 @@ abstract class ApiTest {
                         raw.setRemoteAddr(address);
                         return raw;
                     });
+            headers.forEach(request::header);
             if (token != null) {
                 request.header("Authorization", "Bearer " + token);
             }
@@ -184,6 +191,11 @@ abstract class ApiTest {
         String token = signIn(phone).text("accessToken");
         clock.reset();
         return token;
+    }
+
+    /** Listings and everything that depends on them, such as orders. */
+    void clearMarket() {
+        db.sql("TRUNCATE listing CASCADE").update();
     }
 
     String newFarm(String owner, String name, String region) {

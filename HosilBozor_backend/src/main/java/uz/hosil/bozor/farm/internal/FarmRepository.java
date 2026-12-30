@@ -25,6 +25,14 @@ interface FarmRepository extends JpaRepository<Farm, UUID> {
     @Query(value = "SELECT count(*) FROM farm_member WHERE user_id = :userId AND role = 'OWNER'", nativeQuery = true)
     long countOwned(UUID userId);
 
+    @Query(value = "SELECT farm_id FROM farm_member WHERE user_id = :userId", nativeQuery = true)
+    List<UUID> findIdsByMember(UUID userId);
+
+    @Query(value = """
+            SELECT user_id FROM farm_member WHERE farm_id = :farmId AND role = 'OWNER' ORDER BY created_at LIMIT 1
+            """, nativeQuery = true)
+    UUID findOwner(UUID farmId);
+
     @Modifying
     @Query(value = """
             INSERT INTO farm_member (farm_id, user_id, role, created_at) VALUES (:farmId, :userId, 'OWNER', now())

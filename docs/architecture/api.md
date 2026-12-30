@@ -10,7 +10,7 @@ The mobile app uses JSON over HTTPS under `/api/v1`. The backend will generate a
 | `POST /auth/otp/verify` | Exchange the code for tokens | Anyone, limited |
 | `POST /auth/token/refresh`, `POST /auth/logout` | Session | Signed in |
 | `GET, PATCH /me` | See or change the profile | Signed in |
-| `/businesses` | Buyer business profiles | Owner |
+| `POST, GET /businesses`, `GET, PATCH /businesses/{id}` | Buyer business profiles | Owner |
 | `POST /farms`, `GET, PATCH /farms/{id}` | Farm profile | Anyone to see, members to change |
 | `GET /categories` | List product categories | Anyone |
 | `GET /listings`, `GET /listings/{id}` | Search, filter and see produce | Anyone |
@@ -18,7 +18,7 @@ The mobile app uses JSON over HTTPS under `/api/v1`. The backend will generate a
 | `GET /me/farms`, `GET /farms/{id}/listings` | My farms and all their listings | Farm member |
 | `POST /listings/{id}/photos` | Add a photo | Farm member |
 | `POST /orders` | Place a direct bulk order | Business owner |
-| `GET /orders`, `GET /orders/{id}` | My orders, as buyer or seller | Its buyer or farm |
+| `GET /orders?as=BUYER` or `as=FARM`, `GET /orders/{id}` | My orders, as buyer or seller | Its buyer or farm |
 | `POST /orders/{id}/accept`, `POST /orders/{id}/decline` | Answer an order | Farm |
 | `POST /orders/{id}/cancel` | Cancel with a reason | Buyer or farm |
 | `POST /orders/{id}/ready`, `POST /orders/{id}/dispatch` | Mark ready for pickup or on the way | Farm |
@@ -35,12 +35,14 @@ Staff use these paths until the staff admin is built:
 | `POST /staff/farms/{id}/verify`, `POST /staff/farms/{id}/reject` | Review a farm |
 | `POST /staff/listings/{id}/hide`, `POST /staff/listings/{id}/unhide` | Hide or return a listing |
 
-**Built so far:** sign-in, profile, farms, categories, listings and the staff paths above. Photos, businesses, orders and notifications are next.
+**Built so far:** sign-in, profile, farms, categories, listings, businesses, orders with delivery steps, and the staff paths above. Photos, reviews, complaints and notifications are next.
 
 ## Rules
 
 - State changes use named actions. The app cannot set an order's state directly.
-- `POST /orders` needs an `Idempotency-Key` header, so a repeated request creates one order.
+- `POST /orders` needs an `Idempotency-Key` header holding a new UUID for each order. A retry sends the same key, so it creates one order.
+- `POST /orders` sends the price the buyer saw. If it has changed, the answer is `price_changed`.
+- `PATCH /listings/{id}` needs the listing's `version` when it changes `availableKg`. If stock or details changed since, the answer is `conflict` and the app reloads the listing.
 - Lists are returned in pages.
 - The server calculates every total.
 - The app sends `Accept-Language: uz` or `ru`.

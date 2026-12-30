@@ -18,12 +18,12 @@ public class ApiErrors {
         this.messages = messages;
     }
 
-    public ApiError create(String code, Map<String, String> fields, Locale requested) {
-        return new ApiError(code, message(code, requested), fields);
+    public ApiError create(String code, Map<String, String> fields, Locale requested, Object... details) {
+        return new ApiError(code, message(code, requested, details), fields);
     }
 
-    String message(String key, Locale requested) {
+    String message(String key, Locale requested, Object... details) {
         boolean russian = requested != null && "ru".equals(requested.getLanguage());
-        return messages.getMessage(key, null, russian ? RUSSIAN : UZBEK);
+        return messages.getMessage(key, details, russian ? RUSSIAN : UZBEK);
     }
 }

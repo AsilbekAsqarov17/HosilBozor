@@ -45,6 +45,12 @@ class ListingService {
     public ListingView change(UUID id, ListingChange input, UUID userId) {
         Listing listing = find(id);
         farms.requireMember(listing.farmId(), userId);
+        if (input.availableKg() != null && input.version() == null) {
+            throw ApiException.invalid("version_required");
+        }
+        if (input.version() != null) {
+            listing.requireVersion(input.version());
+        }
         listing.change(input.title() == null ? null : input.title().strip(),
                 input.description() == null ? null : input.description().strip(),
                 input.pricePerKg(), input.availableKg(), input.minimumKg(), input.stepKg(), input.harvestDate(),

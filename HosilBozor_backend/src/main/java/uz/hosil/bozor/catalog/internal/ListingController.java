@@ -46,7 +46,10 @@ class ListingController {
             @NotNull LocalDate harvestDate) {
     }
 
-    /** Fields left out stay as they are. An empty description removes it. */
+    /**
+     * Fields left out stay as they are. An empty description removes it. Changing availableKg needs the version
+     * the farmer saw, because orders may have reserved stock since.
+     */
     record ListingChange(
             @Pattern(regexp = "(?s).*\\S.*") @Size(max = 120) String title,
             @Size(max = 1000) String description,
@@ -55,7 +58,8 @@ class ListingController {
             @Positive @Digits(integer = 10, fraction = 2) BigDecimal minimumKg,
             @Positive @Digits(integer = 10, fraction = 2) BigDecimal stepKg,
             LocalDate harvestDate,
-            Boolean paused) {
+            Boolean paused,
+            Long version) {
     }
 
     record HideRequest(@NotBlank @Size(max = 300) String reason) {

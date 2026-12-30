@@ -1,6 +1,6 @@
 # Hosil Bozor backend
 
-Java 25, Spring Boot and PostgreSQL. This first part has phone sign-in, farms, produce listings and search.
+Java 25, Spring Boot and PostgreSQL. So far it has phone sign-in, farms, produce listings, search, buyer businesses and direct bulk orders.
 
 ## Run it on your computer
 
@@ -35,7 +35,10 @@ Docker must be running, because the tests use a real PostgreSQL database.
 | --- | --- |
 | `identity` | People, sign-in codes, sessions and access rules |
 | `farm` | Farms, members and staff review |
-| `catalog` | Categories, listings and search |
+| `catalog` | Categories, listings, search and stock |
+| `business` | Buyer business profiles |
+| `order` | Orders, their history and the 24-hour answer limit |
+| `delivery` | Pickup or farmer delivery, and its state |
 | `shared` | Errors, regions and other small helpers |
 
 Classes in an `internal` package belong to that module alone. A test fails if another module uses them. Database changes go in new files under `src/main/resources/db/migration`. Never edit a file that has already run on a server.

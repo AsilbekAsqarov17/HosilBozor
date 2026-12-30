@@ -7,19 +7,22 @@ public class ApiException extends RuntimeException {
 
     private final HttpStatus status;
     private final String code;
+    private final transient Object[] details;
 
-    public ApiException(HttpStatus status, String code) {
+    /** Details fill the {0}, {1} places in the message. */
+    public ApiException(HttpStatus status, String code, Object... details) {
         super(code);
         this.status = status;
         this.code = code;
+        this.details = details;
     }
 
     public static ApiException notFound() {
         return new ApiException(HttpStatus.NOT_FOUND, "not_found");
     }
 
-    public static ApiException invalid(String code) {
-        return new ApiException(HttpStatus.UNPROCESSABLE_CONTENT, code);
+    public static ApiException invalid(String code, Object... details) {
+        return new ApiException(HttpStatus.UNPROCESSABLE_CONTENT, code, details);
     }
 
     public HttpStatus status() {
@@ -28,5 +31,9 @@ public class ApiException extends RuntimeException {
 
     public String code() {
         return code;
+    }
+
+    Object[] details() {
+        return details;
     }
 }

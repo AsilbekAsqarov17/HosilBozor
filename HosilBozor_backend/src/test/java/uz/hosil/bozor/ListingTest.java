@@ -16,7 +16,7 @@ class ListingTest extends ApiTest {
 
     @BeforeEach
     void verifiedFarm() {
-        db.sql("DELETE FROM listing").update();
+        clearMarket();
         owner = newUser();
         staff = newStaff();
         farm = newFarm(owner, "Zarafshon", "SAMARKAND");
@@ -120,8 +120,22 @@ class ListingTest extends ApiTest {
         assertThat(found("")).isZero();
         patch("/listings/" + id, owner, Map.of("paused", false));
         assertThat(found("")).isEqualTo(1);
-        assertThat(patch("/listings/" + id, owner, Map.of("availableKg", 100)).status()).isEqualTo(200);
+        long version = get("/listings/" + id, owner).body().path("version").asLong();
+        assertThat(patch("/listings/" + id, owner, Map.of("availableKg", 100, "version", version)).status())
+                .isEqualTo(200);
         assertThat(found("")).isZero();
+    }
+
+    @Test
+    void changingStockNeedsTheNewestVersion() {
+        String id = post("/listings", owner, potatoes()).text("id");
+        long version = get("/listings/" + id, owner).body().path("version").asLong();
+        assertThat(patch("/listings/" + id, owner, Map.of("availableKg", 900)).code()).isEqualTo("version_required");
+        assertThat(patch("/listings/" + id, owner, Map.of("pricePerKg", 6000)).status()).isEqualTo(200);
+        Answer late = patch("/listings/" + id, owner, Map.of("availableKg", 900, "version", version));
+        assertThat(late.status()).isEqualTo(409);
+        assertThat(late.code()).isEqualTo("conflict");
+        assertThat(get("/listings/" + id, owner).body().path("availableKg").asInt()).isEqualTo(12000);
     }
 
     @Test

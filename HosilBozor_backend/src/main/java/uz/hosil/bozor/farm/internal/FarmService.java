@@ -80,4 +80,22 @@ class FarmService implements FarmAccess {
             throw ApiException.notFound();
         }
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<UUID> farmsOf(UUID userId) {
+        return farms.findIdsByMember(userId);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String pickupPoint(UUID farmId) {
+        return find(farmId).pickupPoint();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public UUID ownerOf(UUID farmId) {
+        return farms.findOwner(farmId);
+    }
 }

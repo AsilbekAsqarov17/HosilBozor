@@ -32,10 +32,10 @@ An order covers one listing in the first version. A buyer who needs two products
 | `category` | id, parent, name in Uzbek, name in Russian |
 | `listing` | id, farm, category, title, price per kg, available kg, minimum kg, step kg, harvest time, state, external harvest reference |
 | `listing_photo` | id, listing, file, position |
-| `purchase_order` | id, business, listing, product name, quantity, price per kg, total, state, answer deadline, repeat key |
+| `purchase_order` | id, business, farm, listing, product name, quantity, price per kg, total, state, answer deadline, person, repeat key |
 | `stock_reservation` | order, listing, quantity, state |
 | `delivery` | id, order, method, pickup place, destination, weight, state, provider |
-| `order_event` | id, order, person, change, reason, time |
+| `order_event` | id, order, side, person, change, reason, time |
 | `review` | order, rating, comment |
 | `complaint` | id, order, person, reason, state, outcome |
 | `outbox_event` | id, event type, data, created time, sent time |
@@ -46,7 +46,7 @@ An order covers one listing in the first version. A buyer who needs two products
 2. Money and weight use exact decimals, never floating-point numbers. The app shows whole so‘m.
 3. An order keeps the product name and price from when it was placed.
 4. Placing an order locks the listing and reserves stock in one transaction.
-5. Declining, cancelling or expiry returns the stock in one transaction.
+5. Declining, cancelling or expiry returns the stock in one transaction, and only once.
 6. An accepted order has no payment deadline, because people pay on handover.
 7. Every state change is added to `order_event` and never edited.
 8. A review is allowed only after an order is completed, and only by its buyer.

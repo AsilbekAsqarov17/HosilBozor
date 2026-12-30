@@ -10,7 +10,7 @@ import uz.hosil.bozor.shared.Region;
 record ListingView(
         UUID id, String title, String description, String categoryId, String categoryNameUz, String categoryNameRu,
         BigDecimal pricePerKg, BigDecimal availableKg, BigDecimal minimumKg, BigDecimal stepKg,
-        LocalDate harvestDate, Listing.Status status, String hiddenReason, Instant createdAt, FarmPart farm) {
+        LocalDate harvestDate, Listing.Status status, String hiddenReason, Instant createdAt, long version, FarmPart farm) {
 
     record FarmPart(UUID id, String name, Region region, String district) {
     }

@@ -30,7 +30,7 @@ class ApiErrorHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler
     ResponseEntity<ApiError> expected(ApiException problem, Locale locale) {
-        return respond(problem.status(), problem.code(), locale);
+        return respond(problem.status(), problem.code(), locale, problem.details());
     }
 
     @ExceptionHandler
@@ -68,8 +68,8 @@ class ApiErrorHandler extends ResponseEntityExceptionHandler {
                 .body(errors.create(code, Map.of(), request.getLocale()));
     }
 
-    private ResponseEntity<ApiError> respond(HttpStatus status, String code, Locale locale) {
-        return ResponseEntity.status(status).body(errors.create(code, Map.of(), locale));
+    private ResponseEntity<ApiError> respond(HttpStatus status, String code, Locale locale, Object... details) {
+        return ResponseEntity.status(status).body(errors.create(code, Map.of(), locale, details));
     }
 
     private static String fieldMessage(String constraint) {

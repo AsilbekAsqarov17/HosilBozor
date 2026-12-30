@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
+import org.springframework.http.HttpStatus;
 import uz.hosil.bozor.shared.ApiException;
 
 @Entity
@@ -86,6 +87,13 @@ class Listing {
         }
         if (minimumKg != null) {
             checkMinimum();
+        }
+    }
+
+    /** Refuses a change made from an older copy, such as one from before an order reserved stock. */
+    void requireVersion(Long seen) {
+        if (!version.equals(seen)) {
+            throw new ApiException(HttpStatus.CONFLICT, "conflict");
         }
     }
 

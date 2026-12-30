@@ -117,7 +117,7 @@ class ListingReader {
                 row.getBigDecimal("price_per_kg"), row.getBigDecimal("available_kg"), row.getBigDecimal("minimum_kg"),
                 row.getBigDecimal("step_kg"), row.getObject("harvest_date", LocalDate.class),
                 Listing.Status.valueOf(row.getString("status")), row.getString("hidden_reason"),
-                row.getTimestamp("created_at").toInstant(),
+                row.getTimestamp("created_at").toInstant(), row.getLong("version"),
                 new ListingView.FarmPart(row.getObject("farm_id", UUID.class), row.getString("farm_name"),
                         Region.valueOf(row.getString("region")), row.getString("district")));
     }

@@ -34,3 +34,8 @@ hosil:
     codes-per-phone-per-hour: 5
     # Many phones on one mobile network can share an address, so keep this well above one person's use.
     codes-per-address-per-hour: 100
+  orders:
+    # A starting guess, to test in the trial.
+    answer-within: 24h
+    expiry-check-every: 1m
+    max-unanswered-per-person: 10

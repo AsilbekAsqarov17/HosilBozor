@@ -14,6 +14,10 @@
 | 10 | Build the staff admin inside the backend with Thymeleaf | Agreed, 30 December 2026 | Avoids a separate web app, and was already the plan in the earlier documents |
 | 11 | Use Spring Boot 4.2, Java 25 and PostgreSQL | Agreed, 30 December 2026 | Asilbek chose Java. The versions were agreed with the architecture |
 | 12 | Keep delivery separate from orders | Agreed, 30 December 2026 | Hosil Logistics can take it over later |
+| 13 | Refuse an order if the price changed since the buyer saw it | Agreed, 30 December 2026 | Nobody pays a price they did not see |
+| 14 | Require the newest listing version to change its stock | Agreed, 30 December 2026 | A farmer's old screen could overwrite stock reserved by an order |
+| 15 | Refuse orders from a person's own farm | Agreed, 30 December 2026 | Prevents made-up orders and reviews |
+| 16 | Allow 10 unanswered orders per person | Agreed, 30 December 2026 | Nobody can lock up stock for free. Test the number in the trial |
 
 The earlier repository has its own [decision register](https://github.com/AsilbekAsqarov17/Hosil_Backend/blob/feature/bozor-order-flow/docs/decision_register.md). Where it differs, this page applies to Hosil Bozor.
 
