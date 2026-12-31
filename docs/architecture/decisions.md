@@ -20,6 +20,7 @@
 | 16 | Allow 10 unanswered orders per person | Agreed, 30 December 2026 | Nobody can lock up stock for free. Test the number in the trial |
 | 17 | Send sign-in codes through Telegram Gateway, and add SMS as a backup before the public launch | Agreed, 30 December 2026 | Asilbek's direction. It costs less than SMS, and nobody has to start a bot |
 | 18 | Use the earlier Hosil green, `#2E7D32`, and the Inter typeface | Agreed, 30 December 2026 | Asilbek's direction. All Hosil apps share one look |
+| 19 | Tell people about their orders through a Telegram bot first, and add phone notifications later | Agreed, 31 December 2026 | Asilbek's direction. Farmers already use Telegram to sign in |
 
 The earlier repository has its own [decision register](https://github.com/AsilbekAsqarov17/Hosil_Backend/blob/feature/bozor-order-flow/docs/decision_register.md). Where it differs, this page applies to Hosil Bozor.
 

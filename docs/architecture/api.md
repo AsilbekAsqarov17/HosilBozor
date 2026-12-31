@@ -27,6 +27,8 @@ The mobile app uses JSON over HTTPS under `/api/v1`. The backend will generate a
 | `POST /orders/{id}/receive` | Confirm receipt | Buyer |
 | `POST /orders/{id}/review` | Rate the farm | Buyer |
 | `POST /orders/{id}/complaints` | Report a problem | Buyer or farm |
+| `GET /me/telegram`, `DELETE /me/telegram` | Whether Telegram messages are on, and turning them off | Signed in |
+| `POST /me/telegram/invite` | A link to the bot that turns them on | Signed in |
 | `POST /devices` | Register for push notifications | Signed in |
 
 Staff use these paths until the staff admin is built:
@@ -37,7 +39,7 @@ Staff use these paths until the staff admin is built:
 | `POST /staff/farms/{id}/verify`, `POST /staff/farms/{id}/reject` | Review a farm |
 | `POST /staff/listings/{id}/hide`, `POST /staff/listings/{id}/unhide` | Hide or return a listing |
 
-**Built so far:** sign-in, profile, farms, categories, listings, photos, businesses, orders with delivery steps, and the staff paths above. Reviews, complaints and notifications are next.
+**Built so far:** sign-in, profile, farms, categories, listings, photos, businesses, orders with delivery steps, Telegram messages about orders, and the staff paths above. Reviews, complaints and push notifications are next.
 
 ## Rules
 
@@ -48,6 +50,7 @@ Staff use these paths until the staff admin is built:
 - `POST /listings/{id}/photos` takes a form with the file in `photo`, JPEG or PNG up to 10 MB. It needs an `Idempotency-Key` header, like an order.
 - A listing's `photos` holds photo ids in order. The first one is shown in the market.
 - Lists are returned in pages.
+- The link from `POST /me/telegram/invite` works once, for 15 minutes. If `available` is false, the app hides Telegram messages.
 - If `POST /auth/otp/request` answers `telegram_not_found`, the number cannot get codes in Telegram. If it answers `code_not_sent`, the person can try again after a minute.
 - The server calculates every total.
 - The app sends `Accept-Language: uz` or `ru`.

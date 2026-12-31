@@ -182,4 +182,11 @@ class SignInTest extends ApiTest {
         assertThat(missing.status()).isEqualTo(422);
         assertThat(missing.body().path("fields").path("phone").asString()).isEqualTo("To‘ldirilishi shart.");
     }
+
+    @Test
+    void withoutABotTheAppHidesTelegramMessages() {
+        String token = newUser();
+        assertThat(get("/me/telegram", token).body().path("available").asBoolean(true)).isFalse();
+        assertThat(post("/me/telegram/invite", token, null).code()).isEqualTo("telegram_unavailable");
+    }
 }

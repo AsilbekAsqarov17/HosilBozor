@@ -25,6 +25,16 @@ enum Region {
   static Region of(String code) => values.firstWhere((region) => region.code == code);
 }
 
+/// Whether news about orders can arrive in Telegram, and whether it does.
+class TelegramStatus {
+  TelegramStatus.from(Json json)
+      : available = json['available'],
+        connected = json['connected'];
+
+  final bool available;
+  final bool connected;
+}
+
 class Category {
   Category.from(Json json)
       : id = json['id'],

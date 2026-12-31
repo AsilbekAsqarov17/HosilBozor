@@ -333,5 +333,12 @@
         "type": "String"
       }
     }
-  }
+  },
+  "telegramTitle": "Telegramdagi xabarlar",
+  "telegramOff": "Yangi buyurtma va o‘zgarishlar haqida Telegramda darhol bilib oling.",
+  "telegramOn": "Buyurtmalaringiz haqidagi xabarlar Telegramga keladi.",
+  "telegramConnect": "Telegramni ulash",
+  "telegramDisconnect": "Xabarlarni o‘chirish",
+  "telegramConnected": "Telegram ulandi.",
+  "telegramNotOpened": "Telegram ochilmadi. U telefoningizga o‘rnatilganini tekshiring."
 }

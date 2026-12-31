@@ -1347,6 +1347,48 @@ abstract class AppText {
   /// In uz, this message translates to:
   /// **'Hosil: {date}'**
   String harvested(String date);
+
+  /// No description provided for @telegramTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegramdagi xabarlar'**
+  String get telegramTitle;
+
+  /// No description provided for @telegramOff.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi buyurtma va o‘zgarishlar haqida Telegramda darhol bilib oling.'**
+  String get telegramOff;
+
+  /// No description provided for @telegramOn.
+  ///
+  /// In uz, this message translates to:
+  /// **'Buyurtmalaringiz haqidagi xabarlar Telegramga keladi.'**
+  String get telegramOn;
+
+  /// No description provided for @telegramConnect.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegramni ulash'**
+  String get telegramConnect;
+
+  /// No description provided for @telegramDisconnect.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xabarlarni o‘chirish'**
+  String get telegramDisconnect;
+
+  /// No description provided for @telegramConnected.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegram ulandi.'**
+  String get telegramConnected;
+
+  /// No description provided for @telegramNotOpened.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegram ochilmadi. U telefoningizga o‘rnatilganini tekshiring.'**
+  String get telegramNotOpened;
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

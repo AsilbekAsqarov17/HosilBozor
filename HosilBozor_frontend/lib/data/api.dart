@@ -78,6 +78,14 @@ class Api {
   Future<Profile> changeMe({String? name, String? language}) async =>
       Profile.from(await _send('PATCH', '/me', body: {'name': ?name, 'language': ?language}));
 
+  Future<TelegramStatus> telegram() async => TelegramStatus.from(await _send('GET', '/me/telegram'));
+
+  /// A link to the Hosil bot that connects this person. It works once, for 15 minutes.
+  Future<String> inviteTelegram() async => (await _send('POST', '/me/telegram/invite'))['url'];
+
+  Future<TelegramStatus> disconnectTelegram() async =>
+      TelegramStatus.from(await _send('DELETE', '/me/telegram'));
+
   Future<List<Category>> categories() async => _list(await _send('GET', '/categories'), Category.from);
 
   Future<PageOf<Listing>> listings(Search search, {int page = 0}) async =>

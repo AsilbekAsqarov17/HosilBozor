@@ -28,6 +28,7 @@ class OrderService {
     private final OrderRepository orders;
     private final OrderReader reader;
     private final OrderEvents events;
+    private final OrderNotices notices;
     private final ListingStock stock;
     private final Deliveries deliveries;
     private final BusinessAccess businesses;
@@ -37,12 +38,13 @@ class OrderService {
     private final JdbcClient db;
     private final Clock clock;
 
-    OrderService(OrderRepository orders, OrderReader reader, OrderEvents events, ListingStock stock,
-                 Deliveries deliveries, BusinessAccess businesses, FarmAccess farms, People people,
+    OrderService(OrderRepository orders, OrderReader reader, OrderEvents events, OrderNotices notices,
+                 ListingStock stock, Deliveries deliveries, BusinessAccess businesses, FarmAccess farms, People people,
                  OrderProperties properties, JdbcClient db, Clock clock) {
         this.orders = orders;
         this.reader = reader;
         this.events = events;
+        this.notices = notices;
         this.stock = stock;
         this.deliveries = deliveries;
         this.businesses = businesses;
@@ -78,7 +80,7 @@ class OrderService {
                 now.plus(properties.answerWithin()), now));
         deliveries.plan(orderId, input.deliveryMethod(), farms.pickupPoint(reserved.farmId()),
                 destination(input), input.quantityKg());
-        events.add(orderId, "PLACED", Side.BUYER, userId, null);
+        record(orderId, "PLACED", Side.BUYER, userId, null);
         return view(orderId, Side.BUYER);
     }
 
@@ -135,7 +137,7 @@ class OrderService {
         if (order.expire(clock.instant())) {
             stock.giveBack(orderId);
             orders.saveAndFlush(order);
-            events.add(orderId, "EXPIRED", Side.SYSTEM, null, null);
+            record(orderId, "EXPIRED", Side.SYSTEM, null, null);
         }
     }
 
@@ -208,8 +210,13 @@ class OrderService {
 
     private OrderView changed(PurchaseOrder order, String change, Side side, UUID userId, String reason) {
         orders.saveAndFlush(order);
-        events.add(order.id(), change, side, userId, reason);
+        record(order.id(), change, side, userId, reason);
         return view(order.id(), side);
+    }
+
+    private void record(UUID orderId, String change, Side side, UUID userId, String reason) {
+        events.add(orderId, change, side, userId, reason);
+        notices.changed(reader.find(orderId, side).orElseThrow(ApiException::notFound), change, side, reason);
     }
 
     private OrderView view(UUID orderId, Side side) {

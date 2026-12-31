@@ -704,4 +704,27 @@ class AppTextRu extends AppText {
   String harvested(String date) {
     return 'Сбор: $date';
   }
+
+  @override
+  String get telegramTitle => 'Сообщения в Telegram';
+
+  @override
+  String get telegramOff =>
+      'Узнавайте о новых заказах и изменениях сразу в Telegram.';
+
+  @override
+  String get telegramOn => 'Сообщения о ваших заказах приходят в Telegram.';
+
+  @override
+  String get telegramConnect => 'Подключить Telegram';
+
+  @override
+  String get telegramDisconnect => 'Отключить сообщения';
+
+  @override
+  String get telegramConnected => 'Telegram подключён.';
+
+  @override
+  String get telegramNotOpened =>
+      'Не удалось открыть Telegram. Проверьте, установлен ли он на телефоне.';
 }

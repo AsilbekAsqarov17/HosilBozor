@@ -7,6 +7,7 @@ import '../data/app_state.dart';
 import '../l10n/app_text.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/telegram_messages.dart';
 import 'business_form.dart';
 import 'farm_form.dart';
 import 'sign_in_screen.dart';
@@ -38,9 +39,10 @@ class AccountScreen extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(20, 28 + MediaQuery.paddingOf(context).top, 20, 20),
       children: [
         Semantics(header: true, child: Text(text.accountTitle, style: Hosil.title)),
-        if (state.signedIn)
-          _SignedIn(key: ValueKey(state.selling), selling: state.selling)
-        else
+        if (state.signedIn) ...[
+          _SignedIn(key: ValueKey(state.selling), selling: state.selling),
+          const TelegramMessages(),
+        ] else
           Notice(state.selling ? text.accountSellSignIn : text.accountSignIn,
               action: text.signIn, onAction: () => SignInScreen.open(context)),
         Text(text.tradeAsk, style: Hosil.label),

@@ -15,6 +15,8 @@ On Mac or Linux, use `./mvnw` in place of `.\mvnw.cmd`. Then open http://localho
 
 No message is sent from your computer. The sign-in code appears in the backend's log. To try real Telegram codes, set `HOSIL_TELEGRAM_TOKEN` before starting. Codes to your own Telegram number are free.
 
+People can also hear about their orders from a Telegram bot. To try it, make a bot with [@BotFather](https://t.me/BotFather) and set `HOSIL_BOT_TOKEN` to its token before starting. Then choose "Telegramni ulash" in the app's account tab. Without the token, the app hides this. Anyone with the token can write as the bot, so keep it out of Git and chats.
+
 To fill the market with made-up farms and produce, run this once while the backend is running:
 
 ```
@@ -55,6 +57,7 @@ Classes in an `internal` package belong to that module alone. A test fails if an
 
 - Set `HOSIL_DB_URL`, `HOSIL_DB_USER`, `HOSIL_DB_PASSWORD` and `HOSIL_AUTH_SECRET`. The secret must be random and at least 32 bytes long.
 - Set `HOSIL_TELEGRAM_TOKEN` to the token from [Telegram Gateway](https://gateway.telegram.org), and add funds there. Without it, the backend does not start outside the `local` profile. For SMS, add another `CodeSender`.
+- Set `HOSIL_BOT_TOKEN` to the token of the Hosil bot. Use another bot on your own computer, because Telegram lets only one running backend listen to a bot.
 - Set `HOSIL_PHOTO_FOLDER` to a folder that stays when the server is replaced, and back it up together with the database. For hosted photo storage, add another `PhotoStore`.
 - Behind a proxy, allow uploads of 11 MB and set `server.forward-headers-strategy` so limits use each person's own address, and make sure the proxy replaces any forwarded headers people send.
 - Add a second sign-in step for staff. It is not built yet.

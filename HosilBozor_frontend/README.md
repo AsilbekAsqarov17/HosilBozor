@@ -1,6 +1,6 @@
 # Hosil Bozor mobile app
 
-Flutter, in Uzbek and Russian. Buyers can search the market, place orders and follow them. Farmers can add farms and produce with photos, and answer and hand over orders. Notifications are next.
+Flutter, in Uzbek and Russian. Buyers can search the market, place orders and follow them. Farmers can add farms and produce with photos, and answer and hand over orders. Both can get news about their orders in Telegram.
 
 ## Run it in Chrome
 

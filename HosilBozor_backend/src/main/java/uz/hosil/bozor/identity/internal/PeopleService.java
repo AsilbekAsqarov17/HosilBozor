@@ -19,4 +19,9 @@ class PeopleService implements People {
         AppUser user = users.findById(userId).orElseThrow(ApiException::notFound);
         return new Contact(user.name(), user.phone());
     }
+
+    @Override
+    public String language(UUID userId) {
+        return users.findById(userId).orElseThrow(ApiException::notFound).language();
+    }
 }

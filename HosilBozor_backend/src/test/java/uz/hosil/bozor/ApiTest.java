@@ -37,6 +37,8 @@ import uz.hosil.bozor.shared.ApiException;
         "hosil.auth.codes-per-address-per-hour=30",
         // Wins over a real token on this computer, so that tests never write to real people.
         "hosil.telegram.token=false",
+        "hosil.bot.token=",
+        "hosil.bot.send-every=50ms",
         "hosil.orders.expiry-check-every=100ms",
         "hosil.photos.folder=target/test-photos"})
 @AutoConfigureMockMvc

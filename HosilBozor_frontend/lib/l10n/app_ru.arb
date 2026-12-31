@@ -208,5 +208,12 @@
   "verifiedFarm": "Проверенное хозяйство",
   "otherProducts": "Другие",
   "inStock": "{amount} кг в наличии",
-  "harvested": "Сбор: {date}"
+  "harvested": "Сбор: {date}",
+  "telegramTitle": "Сообщения в Telegram",
+  "telegramOff": "Узнавайте о новых заказах и изменениях сразу в Telegram.",
+  "telegramOn": "Сообщения о ваших заказах приходят в Telegram.",
+  "telegramConnect": "Подключить Telegram",
+  "telegramDisconnect": "Отключить сообщения",
+  "telegramConnected": "Telegram подключён.",
+  "telegramNotOpened": "Не удалось открыть Telegram. Проверьте, установлен ли он на телефоне."
 }

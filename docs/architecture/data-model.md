@@ -38,6 +38,9 @@ An order covers one listing in the first version. A buyer who needs two products
 | `order_event` | id, order, side, person, change, reason, time |
 | `review` | order, rating, comment |
 | `complaint` | id, order, person, reason, state, outcome |
+| `telegram_link` | person, chat, time |
+| `telegram_invite` | person, hashed code, expiry |
+| `telegram_message` | id, person, text, tries, next try, created time. Deleted once sent |
 | `outbox_event` | id, event type, data, created time, sent time |
 
 ## Rules

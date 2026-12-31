@@ -7,6 +7,7 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/paged_list.dart';
 import '../widgets/refresh_on_return.dart';
+import '../widgets/telegram_messages.dart';
 import 'order_screen.dart';
 import 'sign_in_screen.dart';
 
@@ -64,7 +65,8 @@ class _OrdersScreenState extends State<OrdersScreen> with RefreshOnReturn {
       empty: sold
           ? Notice(text.salesEmpty, action: text.seeProduce, onAction: () => state.open(HomeTab.produce))
           : Notice(text.ordersEmpty, action: text.browseMarket, onAction: () => state.open(HomeTab.market)),
-      top: [title],
+      // A farmer has a day to answer, so a missed order is worth a reminder.
+      top: [title, if (sold) const TelegramMessages(reminder: true)],
     );
   }
 }

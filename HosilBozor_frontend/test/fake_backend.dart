@@ -42,6 +42,9 @@ class FakeBackend {
 
   /// Orders by the key the app sent.
   final orders = <String, Json>{};
+  /// The bot, and whether the person connected it.
+  bool telegramAvailable = false;
+  bool telegramConnected = false;
   String? name;
   String language = 'uz';
 
@@ -216,6 +219,13 @@ class FakeBackend {
         return found.isEmpty ? problem(404, 'not_found') : json(found.first);
       case ('GET', ['me']):
         return json(_me);
+      case ('GET', ['me', 'telegram']):
+        return json(_telegram);
+      case ('POST', ['me', 'telegram', 'invite']):
+        return json({'url': 'https://t.me/hosil_test_bot?start=code'});
+      case ('DELETE', ['me', 'telegram']):
+        telegramConnected = false;
+        return json(_telegram);
       case ('PATCH', ['me']):
         name = body['name'] ?? name;
         language = body['language'] ?? language;
@@ -313,6 +323,8 @@ class FakeBackend {
   }
 
   Json get _me => {'id': 'me', 'phone': '+998901234567', 'name': name, 'language': language, 'role': 'USER'};
+
+  Json get _telegram => {'available': telegramAvailable, 'connected': telegramConnected};
 
   Json _find(String id) => orders.values.firstWhere((order) => order['id'] == id);
 

@@ -12,6 +12,7 @@ flowchart LR
     API --> DB[(PostgreSQL)]
     API --> Files[Photo storage]
     API --> Codes[Sign-in codes: Telegram Gateway]
+    API --> Bot[Order messages: Telegram bot]
     API --> Push[Push notifications]
 ```
 
@@ -25,7 +26,8 @@ flowchart LR
 | Staff admin | Thymeleaf, inside the backend | No separate web app to build and host |
 | Photos | A folder for now, S3-compatible storage once hosting is chosen | Keeps large files out of the database |
 | Sign-in codes | Telegram Gateway, with SMS later | Low cost, and no bot to start |
-| Push | Firebase Cloud Messaging | Covers Android and iPhone |
+| Order messages | A Telegram bot | Free, and farmers already use Telegram |
+| Push, later | Firebase Cloud Messaging | Covers Android and iPhone |
 | Local setup | Docker Compose | Starts the backend and database together |
 | Tests | JUnit and Testcontainers | Checks orders and stock against a real PostgreSQL database |
 
@@ -41,7 +43,7 @@ Spring Boot 4.2 is [supported until 31 December 2027](https://endoflife.date/spr
 | `catalog` | Categories, listings, photos and stock |
 | `order` | Orders, their history and reviews |
 | `delivery` | Handover method, places and delivery states |
-| `notification` | SMS and push messages |
+| `notification` | Telegram messages, and later push messages |
 | `support` | Complaints and staff actions |
 
 A module changes another module's data only through that module's public service. For example, `order` asks `catalog` to reserve stock and never edits a listing itself.

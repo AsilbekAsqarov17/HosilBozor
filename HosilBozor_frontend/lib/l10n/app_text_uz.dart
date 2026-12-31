@@ -711,4 +711,28 @@ class AppTextUz extends AppText {
   String harvested(String date) {
     return 'Hosil: $date';
   }
+
+  @override
+  String get telegramTitle => 'Telegramdagi xabarlar';
+
+  @override
+  String get telegramOff =>
+      'Yangi buyurtma va o‘zgarishlar haqida Telegramda darhol bilib oling.';
+
+  @override
+  String get telegramOn =>
+      'Buyurtmalaringiz haqidagi xabarlar Telegramga keladi.';
+
+  @override
+  String get telegramConnect => 'Telegramni ulash';
+
+  @override
+  String get telegramDisconnect => 'Xabarlarni o‘chirish';
+
+  @override
+  String get telegramConnected => 'Telegram ulandi.';
+
+  @override
+  String get telegramNotOpened =>
+      'Telegram ochilmadi. U telefoningizga o‘rnatilganini tekshiring.';
 }

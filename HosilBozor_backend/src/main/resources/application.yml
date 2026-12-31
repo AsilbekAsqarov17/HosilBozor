@@ -16,6 +16,11 @@ spring:
       # The app sends photos of well under 1 MB.
       max-file-size: 10MB
       max-request-size: 11MB
+  task:
+    scheduling:
+      pool:
+        # A slow answer from Telegram must not hold up orders that run out of time.
+        size: 2
   messages:
     basename: messages
     encoding: UTF-8
@@ -47,6 +52,10 @@ hosil:
     answer-within: 24h
     expiry-check-every: 1m
     max-unanswered-per-person: 10
+  bot:
+    # Set HOSIL_BOT_TOKEN to tell people about their orders in Telegram.
+    url: https://api.telegram.org
+    send-every: 2s
   photos:
     folder: ${HOSIL_PHOTO_FOLDER}
     max-per-listing: 5
