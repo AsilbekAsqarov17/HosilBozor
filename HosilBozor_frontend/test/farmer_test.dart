@@ -304,6 +304,7 @@ void main() {
         ..addOrder(sold: true)
         ..addOrder(sold: true, state: 'ACCEPTED', method: 'FARMER_DELIVERY')
         ..addOrder(sold: true, state: 'EXPIRED');
+      backend.listings.last['photos'] = ['a', 'b', 'c', 'd'];
       await open(tester, backend, language: language);
       final text = tester.element(find.byType(NavigationBar)).text;
 
@@ -323,6 +324,9 @@ void main() {
       await tester.tap(find.byIcon(Icons.eco_outlined));
       await tester.pumpAndSettle();
       await press(tester, 'Pushti pomidor');
+      await press(tester, text.addPhoto);
+      await tester.tapAt(const Offset(10, 30));
+      await tester.pumpAndSettle();
       await press(tester, text.pauseNow);
       await press(tester, text.save);
       await press(tester, text.editFarm);
@@ -344,6 +348,7 @@ void main() {
       ..addFarm()
       ..addProduce()
       ..addOrder(sold: true);
+    backend.listings.last['photos'] = ['a', 'b', 'c', 'd'];
     await open(tester, backend);
     Future<void> check() async {
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));

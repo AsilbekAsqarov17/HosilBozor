@@ -16,7 +16,9 @@ The mobile app uses JSON over HTTPS under `/api/v1`. The backend will generate a
 | `GET /listings`, `GET /listings/{id}` | Search, filter and see produce | Anyone |
 | `POST /listings`, `PATCH /listings/{id}` | Add or change produce | Farm member |
 | `GET /me/farms`, `GET /farms/{id}/listings` | My farms and all their listings | Farm member |
-| `POST /listings/{id}/photos` | Add a photo | Farm member |
+| `POST /listings/{id}/photos` | Add a photo, up to 5 | Farm member |
+| `DELETE /listings/{id}/photos/{photoId}` | Remove a photo | Farm member |
+| `GET /photos/{id}`, `GET /photos/{id}/small` | A photo as JPEG, large or small | Everyone |
 | `POST /orders` | Place a direct bulk order | Business owner |
 | `GET /orders?as=BUYER` or `as=FARM`, `GET /orders/{id}` | My orders, as buyer or seller | Its buyer or farm |
 | `POST /orders/{id}/accept`, `POST /orders/{id}/decline` | Answer an order | Farm |
@@ -35,7 +37,7 @@ Staff use these paths until the staff admin is built:
 | `POST /staff/farms/{id}/verify`, `POST /staff/farms/{id}/reject` | Review a farm |
 | `POST /staff/listings/{id}/hide`, `POST /staff/listings/{id}/unhide` | Hide or return a listing |
 
-**Built so far:** sign-in, profile, farms, categories, listings, businesses, orders with delivery steps, and the staff paths above. Photos, reviews, complaints and notifications are next.
+**Built so far:** sign-in, profile, farms, categories, listings, photos, businesses, orders with delivery steps, and the staff paths above. Reviews, complaints and notifications are next.
 
 ## Rules
 
@@ -43,6 +45,8 @@ Staff use these paths until the staff admin is built:
 - `POST /orders` needs an `Idempotency-Key` header holding a new UUID for each order. A retry sends the same key, so it creates one order.
 - `POST /orders` sends the price the buyer saw. If it has changed, the answer is `price_changed`.
 - `PATCH /listings/{id}` needs the listing's `version` when it changes `availableKg`. If stock or details changed since, the answer is `conflict` and the app reloads the listing.
+- `POST /listings/{id}/photos` takes a form with the file in `photo`, JPEG or PNG up to 10 MB. It needs an `Idempotency-Key` header, like an order.
+- A listing's `photos` holds photo ids in order. The first one is shown in the market.
 - Lists are returned in pages.
 - If `POST /auth/otp/request` answers `telegram_not_found`, the number cannot get codes in Telegram. If it answers `code_not_sent`, the person can try again after a minute.
 - The server calculates every total.

@@ -19,7 +19,7 @@ class LocalBrowserAccess {
     FilterRegistrationBean<CorsFilter> localBrowserFilter() {
         CorsConfiguration rules = new CorsConfiguration();
         rules.setAllowedOriginPatterns(List.of("http://localhost:[*]"));
-        rules.setAllowedMethods(List.of("GET", "POST", "PATCH"));
+        rules.setAllowedMethods(List.of("GET", "POST", "PATCH", "DELETE"));
         rules.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept-Language", "Idempotency-Key"));
         UrlBasedCorsConfigurationSource paths = new UrlBasedCorsConfigurationSource();
         paths.registerCorsConfiguration("/api/**", rules);

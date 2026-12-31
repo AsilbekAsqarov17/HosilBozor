@@ -43,7 +43,7 @@ class SecurityConfig {
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/categories", "/api/v1/listings",
-                                "/api/v1/listings/*", "/api/v1/farms/*").permitAll()
+                                "/api/v1/listings/*", "/api/v1/farms/*", "/api/v1/photos/**").permitAll()
                         .requestMatchers("/actuator/health").permitAll()
                         .requestMatchers("/api/v1/staff/**").hasRole("STAFF")
                         .anyRequest().authenticated())

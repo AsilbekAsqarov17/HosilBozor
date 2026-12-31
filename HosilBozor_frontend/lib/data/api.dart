@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
@@ -31,6 +32,9 @@ class Api {
 
   static const _refreshKey = 'refresh_token';
   static const _wait = Duration(seconds: 15);
+
+  /// A photo takes a while on a slow connection.
+  static const _photoWait = Duration(seconds: 90);
 
   final Uri address;
   final http.Client _client;
@@ -117,10 +121,21 @@ class Api {
     return changes.isEmpty ? listing : Listing.from(await _send('PATCH', '/listings/${listing.id}', body: changes));
   }
 
+  /// Where to load a photo from. Anyone may, without a session.
+  String photo(String id, {bool small = false}) =>
+      '${address.resolve('/api/v1/photos/$id${small ? '/small' : ''}')}';
+
+  /// Sending the same photo again needs the same [key].
+  Future<Listing> addPhoto(String listingId, Uint8List photo, {required String key}) async => Listing.from(
+      await _send('POST', '/listings/$listingId/photos', photo: photo, headers: {'Idempotency-Key': key}));
+
+  Future<Listing> removePhoto(String listingId, String id) async =>
+      Listing.from(await _send('DELETE', '/listings/$listingId/photos/$id'));
+
   Future<Order> placeOrder(NewOrder order) async {
     final body = order.toJson();
     final text = jsonEncode(body);
-    final key = _unansweredOrders.putIfAbsent(text, _newKey);
+    final key = _unansweredOrders.putIfAbsent(text, newKey);
     try {
       final placed = Order.from(await _send('POST', '/orders', body: body, headers: {'Idempotency-Key': key}));
       _unansweredOrders.remove(text);
@@ -149,16 +164,31 @@ class Api {
 
   /// [open] calls never carry a session.
   Future<dynamic> _send(String method, String path,
-      {Map<String, String>? query, Json? body, Map<String, String> headers = const {}, bool open = false}) async {
+      {Map<String, String>? query,
+      Json? body,
+      Uint8List? photo,
+      Map<String, String> headers = const {},
+      bool open = false}) async {
     Future<http.Response> attempt(String? token) async {
-      final request = http.Request(method, address.resolve('/api/v1$path').replace(queryParameters: query))
-        ..headers.addAll({'Accept-Language': language, ...headers, if (token != null) 'Authorization': 'Bearer $token'});
-      if (body != null) {
-        request.headers['Content-Type'] = 'application/json';
-        request.body = jsonEncode(body);
+      final url = address.resolve('/api/v1$path').replace(queryParameters: query);
+      final http.BaseRequest request;
+      if (photo != null) {
+        request = http.MultipartRequest(method, url)
+          ..files.add(http.MultipartFile.fromBytes('photo', photo, filename: 'photo.jpg'));
+      } else {
+        final plain = request = http.Request(method, url);
+        if (body != null) {
+          plain.headers['Content-Type'] = 'application/json';
+          plain.body = jsonEncode(body);
+        }
       }
+      request.headers
+          .addAll({'Accept-Language': language, ...headers, if (token != null) 'Authorization': 'Bearer $token'});
       try {
-        return await _client.send(request).then(http.Response.fromStream).timeout(_wait);
+        return await _client
+            .send(request)
+            .then(http.Response.fromStream)
+            .timeout(photo == null ? _wait : _photoWait);
       } on http.ClientException {
         throw ApiProblem.noConnection;
       } on TimeoutException {
@@ -231,15 +261,15 @@ class Api {
   static List<T> _list<T>(dynamic json, T Function(Json) read) => [for (final item in json) read(item)];
 
   static PageOf<T> _page<T>(dynamic json, T Function(Json) read) => PageOf(_list(json['items'], read), json['total']);
+}
 
-  /// A random UUID, version 4.
-  static String _newKey() {
-    final random = Random.secure();
-    final bytes = List.generate(16, (_) => random.nextInt(256));
-    bytes[6] = bytes[6] & 0x0f | 0x40;
-    bytes[8] = bytes[8] & 0x3f | 0x80;
-    final hex = bytes.map((byte) => byte.toRadixString(16).padLeft(2, '0')).join();
-    return [hex.substring(0, 8), hex.substring(8, 12), hex.substring(12, 16), hex.substring(16, 20), hex.substring(20)]
-        .join('-');
-  }
+/// A random UUID, version 4.
+String newKey() {
+  final random = Random.secure();
+  final bytes = List.generate(16, (_) => random.nextInt(256));
+  bytes[6] = bytes[6] & 0x0f | 0x40;
+  bytes[8] = bytes[8] & 0x3f | 0x80;
+  final hex = bytes.map((byte) => byte.toRadixString(16).padLeft(2, '0')).join();
+  return [hex.substring(0, 8), hex.substring(8, 12), hex.substring(12, 16), hex.substring(16, 20), hex.substring(20)]
+      .join('-');
 }

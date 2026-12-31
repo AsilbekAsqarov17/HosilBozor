@@ -60,7 +60,11 @@ class ApiErrorHandler extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleExceptionInternal(
             Exception problem, Object body, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        String code = status.value() == 404 ? "not_found" : status.is4xxClientError() ? "bad_request" : "internal_error";
+        String code = switch (status.value()) {
+            case 404 -> "not_found";
+            case 413 -> "photo_too_large"; // Photos are the only files people send.
+            default -> status.is4xxClientError() ? "bad_request" : "internal_error";
+        };
         if (status.is5xxServerError()) {
             log.error("Unexpected error", problem);
         }

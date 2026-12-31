@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hosil_bozor/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Real letters, so that text takes the space it takes on a phone.
@@ -57,3 +58,7 @@ Future<void> choose(WidgetTester tester, String name, String option) async {
   await tester.pumpAndSettle();
   await press(tester, option);
 }
+
+/// A listing in the market, not the round picture of the same product above it.
+Finder listed(String title) =>
+    find.byWidgetPredicate((widget) => widget is Text && widget.data == title && widget.style == Hosil.itemTitle);

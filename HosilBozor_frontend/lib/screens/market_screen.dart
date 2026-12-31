@@ -25,11 +25,28 @@ class _MarketScreenState extends State<MarketScreen> {
   Timer? _typing;
   Search _search = const Search();
 
+  /// The products with a drawing, for quick choices. Empty until they load.
+  List<Category> _shortcuts = const [];
+
   @override
   void dispose() {
     _typing?.cancel();
     _words.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadShortcuts() async {
+    try {
+      final categories = await context.api.categories();
+      if (!mounted) return;
+      setState(() => _shortcuts = [
+            for (final group in categories.where((category) => category.parentId == null))
+              for (final product in categories)
+                if (product.parentId == group.id && ProduceDrawing.has(product.id)) product,
+          ]);
+    } on ApiProblem {
+      // The product filter still works, and says what is wrong.
+    }
   }
 
   void _change(Search search) {
@@ -80,7 +97,11 @@ class _MarketScreenState extends State<MarketScreen> {
     final search = _search;
     return PagedList<Listing>(
       key: _list,
-      load: (page) => context.api.listings(_search, page: page),
+      load: (page) {
+        // Tries again after a start without a connection.
+        if (page == 0 && _shortcuts.isEmpty) _loadShortcuts();
+        return context.api.listings(_search, page: page);
+      },
       idOf: (listing) => listing.id,
       row: (listing) => _ListingRow(listing, onReturn: () => _list.currentState?.reload()),
       empty: search.isEmpty
@@ -91,9 +112,28 @@ class _MarketScreenState extends State<MarketScreen> {
           _words.clear();
           _typed('');
         }),
+        if (_shortcuts.isNotEmpty)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(12, 14, 12, 0),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              for (final product in _shortcuts)
+                _Shortcut(
+                  product.name(AppScope.of(context).language),
+                  picture: ProduceDrawing(product.id, size: 44),
+                  on: search.category?.id == product.id,
+                  onTap: () => _change(search.withCategory(search.category?.id == product.id ? null : product)),
+                ),
+              _Shortcut(text.otherProducts,
+                  picture: const ColoredBox(
+                      color: Hosil.leafWash, child: Icon(Icons.apps, size: 28, color: Hosil.green)),
+                  on: false,
+                  onTap: _pickProduct),
+            ]),
+          ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
           child: Row(spacing: 8, children: [
             _Filter(search.category?.name(AppScope.of(context).language) ?? text.filterProduct,
                 on: search.category != null, onTap: _pickProduct),
@@ -119,7 +159,7 @@ class _Header extends StatelessWidget {
     final text = context.text;
     return Container(
       color: Hosil.green,
-      padding: EdgeInsets.fromLTRB(20, 20 + MediaQuery.paddingOf(context).top, 20, 20),
+      padding: const EdgeInsets.all(20),
       child: DefaultTextStyle.merge(
         style: const TextStyle(color: Colors.white),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -151,6 +191,41 @@ class _Header extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A round picture that shows only one product, and shows everything again when pressed twice.
+class _Shortcut extends StatelessWidget {
+  const _Shortcut(this.name, {required this.picture, required this.on, required this.onTap});
+
+  final String name;
+  final Widget picture;
+  final bool on;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        selected: on,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 80),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+            child: Column(spacing: 6, children: [
+              Container(
+                width: 64,
+                height: 64,
+                padding: EdgeInsets.all(on ? 3 : 0),
+                decoration: BoxDecoration(shape: BoxShape.circle, color: on ? Hosil.green : null),
+                child: ClipOval(child: picture),
+              ),
+              Text(name,
+                  style: TextStyle(fontSize: 13, fontWeight: on ? FontWeight.w700 : FontWeight.w400, color: Hosil.ink)),
+            ]),
+          ),
+        ),
+      );
 }
 
 class _Filter extends StatelessWidget {
@@ -199,14 +274,24 @@ class _ListingRow extends StatelessWidget {
         child: Row(children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(14),
-            child: SizedBox.square(dimension: 84, child: ProducePicture(listing.categoryId, size: 62)),
+            child: SizedBox.square(dimension: 108, child: ProducePicture(listing, size: 76)),
           ),
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 3, children: [
               Text(listing.title, style: Hosil.itemTitle, maxLines: 2, overflow: TextOverflow.ellipsis),
               PricePerKg(listing.pricePerKg.text, style: Hosil.price),
-              Text('${text.regionName(listing.region.code)}, ${text.fromKg(listing.minimum.text)}', style: Hosil.small),
+              Text.rich(
+                TextSpan(children: [
+                  WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: Icon(Icons.verified, size: 16, color: Hosil.green, semanticLabel: text.verifiedFarm)),
+                  TextSpan(text: ' ${listing.farmName}, ${text.regionName(listing.region.code)}'),
+                ]),
+                style: Hosil.small.copyWith(color: Hosil.ink),
+              ),
+              Text('${text.inStock(listing.available.text)}, ${text.fromKg(listing.minimum.text)}', style: Hosil.small),
+              Text(text.harvested(context.day(listing.harvestDate)), style: Hosil.small),
             ]),
           ),
         ]),

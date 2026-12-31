@@ -95,6 +95,8 @@ class TelegramCodeSenderTest {
     @Test
     void tokenDecidesWhichSenderIsUsed() {
         ApplicationContextRunner app = new ApplicationContextRunner()
+                // Hides a real token on this computer.
+                .withPropertyValues("hosil.telegram.token=false")
                 .withBean(AuthProperties.class, () -> AUTH)
                 .withBean(TelegramProperties.class, () -> new TelegramProperties("http://localhost", "secret"))
                 .withUserConfiguration(LocalCodeSender.class, TelegramCodeSender.class);

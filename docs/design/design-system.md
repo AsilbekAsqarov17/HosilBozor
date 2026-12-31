@@ -44,7 +44,8 @@ Spacing uses 4, 8, 12, 16, 20 and 24. Screen margins are 20. Main buttons are 52
 | Component | Rule |
 | --- | --- |
 | Main button | One per screen, named after its action, such as "Place order" |
-| Listing row | Photo, product, price per kg, region and minimum order |
+| Listing row | Photo, product, price per kg, verified farm, region, stock, minimum order and harvest date |
+| Photo | The product's drawing takes its place when there is none |
 | Quantity control | Starts at the minimum and cannot pass available stock |
 | Status label | Uses the same words for the buyer, farmer and staff |
 | Empty screen | Says what is missing and offers one next step |

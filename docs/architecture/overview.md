@@ -23,7 +23,7 @@ flowchart LR
 | Backend | Java 25 and Spring Boot 4.2 | Familiar language, with a supported framework |
 | Database | PostgreSQL with Flyway | Reliable transactions, with every database change recorded |
 | Staff admin | Thymeleaf, inside the backend | No separate web app to build and host |
-| Photos | S3-compatible storage | Keeps large files out of the database |
+| Photos | A folder for now, S3-compatible storage once hosting is chosen | Keeps large files out of the database |
 | Sign-in codes | Telegram Gateway, with SMS later | Low cost, and no bot to start |
 | Push | Firebase Cloud Messaging | Covers Android and iPhone |
 | Local setup | Docker Compose | Starts the backend and database together |
@@ -88,4 +88,4 @@ Hosting is not chosen. Where personal data may be stored is still [a legal quest
 - Phone numbers are hidden until an order links the buyer and farmer.
 - Secrets stay in environment variables and are never committed.
 - Staff accounts need a second sign-in step.
-- Photos are checked for type and size, and location data is removed.
+- Photos are checked for type and size, then saved as new files, which removes location data.

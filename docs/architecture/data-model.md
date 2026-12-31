@@ -31,7 +31,7 @@ An order covers one listing in the first version. A buyer who needs two products
 | `farm_member` | farm, user, role |
 | `category` | id, parent, name in Uzbek, name in Russian |
 | `listing` | id, farm, category, title, price per kg, available kg, minimum kg, step kg, harvest time, state, external harvest reference |
-| `listing_photo` | id, listing, file, position |
+| `listing_photo` | id, listing, position, repeat key. The files are named after the id |
 | `purchase_order` | id, business, farm, listing, product name, quantity, price per kg, total, state, answer deadline, person, repeat key |
 | `stock_reservation` | order, listing, quantity, state |
 | `delivery` | id, order, method, pickup place, destination, weight, state, provider |

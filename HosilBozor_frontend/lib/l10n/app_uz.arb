@@ -289,5 +289,49 @@
         "type": "String"
       }
     }
+  },
+  "photos": "Rasmlar",
+  "photosHelp": "{count} tagacha rasm. Birinchisi bozorda ko‘rinadi.",
+  "@photosHelp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addPhoto": "Rasm qo‘shish",
+  "takePhoto": "Suratga olish",
+  "choosePhotos": "Galereyadan tanlash",
+  "removePhoto": "Rasmni olib tashlash",
+  "photoOf": "{number}-rasm, jami {count} ta",
+  "@photoOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoProblem": "Rasmni ochib bo‘lmadi. Boshqa rasmni sinab ko‘ring.",
+  "photosNotSent": "Mahsulot saqlandi, lekin rasmlar to‘liq yuborilmadi. Yana «Saqlash»ni bosing.",
+  "verifiedFarm": "Tekshirilgan xo‘jalik",
+  "otherProducts": "Boshqalar",
+  "inStock": "{amount} kg bor",
+  "@inStock": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "harvested": "Hosil: {date}",
+  "@harvested": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

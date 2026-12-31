@@ -1269,6 +1269,84 @@ abstract class AppText {
   /// In uz, this message translates to:
   /// **'{code, select, ANDIJAN{Andijon} BUKHARA{Buxoro} FERGANA{Farg‘ona} JIZZAKH{Jizzax} KARAKALPAKSTAN{Qoraqalpog‘iston} KASHKADARYA{Qashqadaryo} KHOREZM{Xorazm} NAMANGAN{Namangan} NAVOI{Navoiy} SAMARKAND{Samarqand} SIRDARYA{Sirdaryo} SURKHANDARYA{Surxondaryo} TASHKENT_CITY{Toshkent shahri} TASHKENT_REGION{Toshkent viloyati} other{}}'**
   String regionName(String code);
+
+  /// No description provided for @photos.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasmlar'**
+  String get photos;
+
+  /// No description provided for @photosHelp.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} tagacha rasm. Birinchisi bozorda ko‘rinadi.'**
+  String photosHelp(int count);
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm qo‘shish'**
+  String get addPhoto;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suratga olish'**
+  String get takePhoto;
+
+  /// No description provided for @choosePhotos.
+  ///
+  /// In uz, this message translates to:
+  /// **'Galereyadan tanlash'**
+  String get choosePhotos;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasmni olib tashlash'**
+  String get removePhoto;
+
+  /// No description provided for @photoOf.
+  ///
+  /// In uz, this message translates to:
+  /// **'{number}-rasm, jami {count} ta'**
+  String photoOf(int number, int count);
+
+  /// No description provided for @photoProblem.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasmni ochib bo‘lmadi. Boshqa rasmni sinab ko‘ring.'**
+  String get photoProblem;
+
+  /// No description provided for @photosNotSent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulot saqlandi, lekin rasmlar to‘liq yuborilmadi. Yana «Saqlash»ni bosing.'**
+  String get photosNotSent;
+
+  /// No description provided for @verifiedFarm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshirilgan xo‘jalik'**
+  String get verifiedFarm;
+
+  /// No description provided for @otherProducts.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqalar'**
+  String get otherProducts;
+
+  /// No description provided for @inStock.
+  ///
+  /// In uz, this message translates to:
+  /// **'{amount} kg bor'**
+  String inStock(String amount);
+
+  /// No description provided for @harvested.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hosil: {date}'**
+  String harvested(String date);
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

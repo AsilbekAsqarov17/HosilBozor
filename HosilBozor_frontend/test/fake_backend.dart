@@ -37,6 +37,9 @@ class FakeBackend {
   final businesses = <Json>[];
   final farms = <Json>[];
 
+  /// Uploaded photos by the key the app sent.
+  final photos = <String, List<int>>{};
+
   /// Orders by the key the app sent.
   final orders = <String, Json>{};
   String? name;
@@ -75,6 +78,7 @@ class FakeBackend {
         'hiddenReason': null,
         'createdAt': '2026-12-30T08:00:00Z',
         'version': 0,
+        'photos': <String>[],
         'farm': {'id': farm, 'name': 'Zarafshon', 'region': 'SAMARKAND', 'district': 'Urgut'},
       };
 
@@ -168,7 +172,9 @@ class FakeBackend {
 
   http.Response _work(http.Request request) {
     final path = request.url.path.replaceFirst('/api/v1', '');
-    final body = request.body.isEmpty ? const <String, dynamic>{} : jsonDecode(request.body) as Json;
+    final body = request.headers['content-type']?.startsWith('application/json') ?? false
+        ? jsonDecode(request.body) as Json
+        : const <String, dynamic>{};
     final token = request.headers['Authorization'];
     if (token != null && token != 'Bearer $access') return problem(401, 'unauthorized');
     final open = path.startsWith('/auth/') ||
@@ -254,6 +260,18 @@ class FakeBackend {
         return json(listing
           ..addAll({...body}..remove('paused'))
           ..['version'] = (listing['version'] as int) + 1);
+      case ('POST', ['listings', final id, 'photos']):
+        final listing = listings.firstWhere((listing) => listing['id'] == id);
+        final key = request.headers['Idempotency-Key']!;
+        if (!photos.containsKey(key)) {
+          photos[key] = request.bodyBytes;
+          (listing['photos'] as List).add('photo-${photos.length}');
+        }
+        return json(listing, 201);
+      case ('DELETE', ['listings', final id, 'photos', final photo]):
+        final listing = listings.firstWhere((listing) => listing['id'] == id);
+        (listing['photos'] as List).remove(photo);
+        return json(listing);
       case ('POST', ['orders']):
         final key = request.headers['Idempotency-Key']!;
         return json(

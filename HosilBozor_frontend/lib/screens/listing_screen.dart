@@ -6,7 +6,7 @@ import '../data/app_state.dart';
 import '../data/models.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
-import '../widgets/produce_picture.dart';
+import '../widgets/photo_gallery.dart';
 import 'checkout_screen.dart';
 import 'market_screen.dart';
 import 'sign_in_screen.dart';
@@ -72,74 +72,79 @@ class _ListingScreenState extends State<ListingScreen> {
     final text = context.text;
     final listing = _listing;
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Stack(children: [
-            SizedBox(height: 230, child: ProducePicture(listing.categoryId, size: 170)),
-            Positioned(
-              left: 12,
-              top: 12 + MediaQuery.paddingOf(context).top,
-              child: IconButton.filled(
-                onPressed: () => Navigator.of(context).pop(),
-                tooltip: text.back,
-                style: IconButton.styleFrom(
-                    backgroundColor: Colors.white, foregroundColor: Hosil.ink, minimumSize: const Size.square(48)),
-                icon: const Icon(Icons.arrow_back),
+      // Nothing slides under the phone's clock.
+      body: SafeArea(
+        bottom: false,
+        child: SingleChildScrollView(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Stack(children: [
+              PhotoGallery(listing),
+              Positioned(
+                left: 12,
+                top: 12,
+                child: IconButton.filled(
+                  onPressed: () => Navigator.of(context).pop(),
+                  tooltip: text.back,
+                  style: IconButton.styleFrom(
+                      backgroundColor: Colors.white, foregroundColor: Hosil.ink, minimumSize: const Size.square(48)),
+                  icon: const Icon(Icons.arrow_back),
+                ),
               ),
+            ]),
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Semantics(header: true, child: Text(listing.title, style: Hosil.title.copyWith(fontSize: 25))),
+                const SizedBox(height: 4),
+                PricePerKg(listing.pricePerKg.text, style: Hosil.price.copyWith(fontSize: 20)),
+                const SizedBox(height: 20),
+                if (_gone)
+                  Notice(text.soldOut, action: text.backToMarket, onAction: () => Navigator.of(context).pop())
+                else ...[
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 14, children: [
+                    Expanded(child: _Fact(text.available, text.kg(listing.available.text))),
+                    Expanded(child: _Fact(text.minimumOrder, text.kg(listing.minimum.text))),
+                  ]),
+                  const SizedBox(height: 14),
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 14, children: [
+                    Expanded(child: _Fact(text.harvest, context.day(listing.harvestDate))),
+                    Expanded(
+                      child: _Fact(text.farm,
+                          '${listing.farmName}, ${text.regionName(listing.region.code)}, ${listing.district}',
+                          verified: true),
+                    ),
+                  ]),
+                  if (listing.description != null) ...[const SizedBox(height: 20), Text(listing.description!)],
+                  const SizedBox(height: 20),
+                  Text(text.howMuch, style: Hosil.label),
+                  const SizedBox(height: 8),
+                  _QuantityControl(
+                    quantity: _quantity,
+                    onLess: _quantity > listing.minimum ? () => setState(() => _quantity -= listing.step) : null,
+                    onMore: _quantity < listing.maximum ? () => setState(() => _quantity += listing.step) : null,
+                    onType: _type,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(text.quantityStep(listing.minimum.text, listing.step.text), style: Hosil.small),
+                  const SizedBox(height: 20),
+                  Text(text.howGet, style: Hosil.label),
+                  const SizedBox(height: 8),
+                  Choice(
+                    title: text.pickup,
+                    selected: _method == DeliveryMethod.pickup,
+                    onTap: () => setState(() => _method = DeliveryMethod.pickup),
+                  ),
+                  const SizedBox(height: 8),
+                  Choice(
+                    title: text.farmerDelivers,
+                    selected: _method == DeliveryMethod.farmerDelivery,
+                    onTap: () => setState(() => _method = DeliveryMethod.farmerDelivery),
+                  ),
+                ],
+              ]),
             ),
           ]),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Semantics(header: true, child: Text(listing.title, style: Hosil.title.copyWith(fontSize: 25))),
-              const SizedBox(height: 4),
-              PricePerKg(listing.pricePerKg.text, style: Hosil.price.copyWith(fontSize: 20)),
-              const SizedBox(height: 20),
-              if (_gone)
-                Notice(text.soldOut, action: text.backToMarket, onAction: () => Navigator.of(context).pop())
-              else ...[
-                Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 14, children: [
-                  Expanded(child: _Fact(text.available, text.kg(listing.available.text))),
-                  Expanded(child: _Fact(text.minimumOrder, text.kg(listing.minimum.text))),
-                ]),
-                const SizedBox(height: 14),
-                Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 14, children: [
-                  Expanded(child: _Fact(text.harvest, context.day(listing.harvestDate))),
-                  Expanded(
-                    child: _Fact(text.farm,
-                        '${listing.farmName}, ${text.regionName(listing.region.code)}, ${listing.district}'),
-                  ),
-                ]),
-                if (listing.description != null) ...[const SizedBox(height: 20), Text(listing.description!)],
-                const SizedBox(height: 20),
-                Text(text.howMuch, style: Hosil.label),
-                const SizedBox(height: 8),
-                _QuantityControl(
-                  quantity: _quantity,
-                  onLess: _quantity > listing.minimum ? () => setState(() => _quantity -= listing.step) : null,
-                  onMore: _quantity < listing.maximum ? () => setState(() => _quantity += listing.step) : null,
-                  onType: _type,
-                ),
-                const SizedBox(height: 6),
-                Text(text.quantityStep(listing.minimum.text, listing.step.text), style: Hosil.small),
-                const SizedBox(height: 20),
-                Text(text.howGet, style: Hosil.label),
-                const SizedBox(height: 8),
-                Choice(
-                  title: text.pickup,
-                  selected: _method == DeliveryMethod.pickup,
-                  onTap: () => setState(() => _method = DeliveryMethod.pickup),
-                ),
-                const SizedBox(height: 8),
-                Choice(
-                  title: text.farmerDelivers,
-                  selected: _method == DeliveryMethod.farmerDelivery,
-                  onTap: () => setState(() => _method = DeliveryMethod.farmerDelivery),
-                ),
-              ],
-            ]),
-          ),
-        ]),
+        ),
       ),
       bottomNavigationBar: _gone
           ? null
@@ -174,16 +179,26 @@ class TotalRow extends StatelessWidget {
 }
 
 class _Fact extends StatelessWidget {
-  const _Fact(this.name, this.value);
+  const _Fact(this.name, this.value, {this.verified = false});
 
   final String name;
   final String value;
+  final bool verified;
 
   @override
   Widget build(BuildContext context) => MergeSemantics(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(name, style: Hosil.small),
           Text(value, style: Hosil.label),
+          if (verified)
+            Text.rich(
+                TextSpan(children: [
+                  const WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: Icon(Icons.verified, size: 16, color: Hosil.green)),
+                  TextSpan(text: ' ${context.text.verifiedFarm}'),
+                ]),
+                style: Hosil.small),
         ]),
       );
 }

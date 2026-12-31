@@ -8,3 +8,5 @@ spring:
 hosil:
   auth:
     secret: local-development-only-secret-change-on-servers
+  photos:
+    folder: uploads

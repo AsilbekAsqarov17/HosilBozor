@@ -1,6 +1,6 @@
 # Hosil Bozor mobile app
 
-Flutter, in Uzbek and Russian. Buyers can search the market, place orders and follow them. Farmers can add farms and produce, and answer and hand over orders. Photos and notifications are next.
+Flutter, in Uzbek and Russian. Buyers can search the market, place orders and follow them. Farmers can add farms and produce with photos, and answer and hand over orders. Notifications are next.
 
 ## Run it in Chrome
 
@@ -23,10 +23,30 @@ You need the Android tools for this. Connect the phone by USB, then run:
 
 ```
 adb reverse tcp:8080 tcp:8080
-flutter run
+flutter run --profile
 ```
 
-The first command lets the phone reach the backend on your computer.
+The first command lets the phone reach the backend on your computer. Run it again each time you plug the phone in. Leave out `--profile` while changing code, to see changes at once. That app is larger and slower.
+
+Test builds install as "Hosil Bozor (test)" with their own ID, so they never replace another Hosil Bozor on the phone.
+
+### Without a cable
+
+The phone and the computer must be on the same private Wi-Fi, or the computer on the phone's hotspot. Plug the phone in once, and use its address from Settings > About phone > Status:
+
+```
+adb tcpip 5555
+adb connect 192.168.1.20:5555
+```
+
+Now unplug it. These send the newest app and link it to the backend:
+
+```
+adb -s 192.168.1.20:5555 reverse tcp:8080 tcp:8080
+flutter run --profile -d 192.168.1.20:5555
+```
+
+Restarting the phone turns this off. So does `adb usb`, which is a good idea before joining a public network.
 
 ## Test it
 

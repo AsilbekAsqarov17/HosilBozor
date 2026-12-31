@@ -656,4 +656,52 @@ class AppTextRu extends AppText {
     });
     return '$_temp0';
   }
+
+  @override
+  String get photos => 'Фото';
+
+  @override
+  String photosHelp(int count) {
+    return 'До $count фото. Первое видно на рынке.';
+  }
+
+  @override
+  String get addPhoto => 'Добавить фото';
+
+  @override
+  String get takePhoto => 'Сфотографировать';
+
+  @override
+  String get choosePhotos => 'Выбрать из галереи';
+
+  @override
+  String get removePhoto => 'Убрать фото';
+
+  @override
+  String photoOf(int number, int count) {
+    return 'Фото $number из $count';
+  }
+
+  @override
+  String get photoProblem => 'Не удалось открыть фото. Попробуйте другое.';
+
+  @override
+  String get photosNotSent =>
+      'Продукт сохранён, но не все фото отправлены. Нажмите «Сохранить» ещё раз.';
+
+  @override
+  String get verifiedFarm => 'Проверенное хозяйство';
+
+  @override
+  String get otherProducts => 'Другие';
+
+  @override
+  String inStock(String amount) {
+    return '$amount кг в наличии';
+  }
+
+  @override
+  String harvested(String date) {
+    return 'Сбор: $date';
+  }
 }

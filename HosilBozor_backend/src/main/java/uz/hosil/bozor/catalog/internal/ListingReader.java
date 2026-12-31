@@ -41,7 +41,8 @@ class ListingReader {
             JOIN farm_summary f ON f.id = l.farm_id
             """;
     private static final String SELECT = """
-            SELECT l.*, c.name_uz, c.name_ru, f.name AS farm_name, f.region, f.district
+            SELECT l.*, c.name_uz, c.name_ru, f.name AS farm_name, f.region, f.district,
+                   ARRAY(SELECT p.id FROM listing_photo p WHERE p.listing_id = l.id ORDER BY p.position) AS photos
             """ + FROM;
     /** On the market: active, from a verified farm, and with enough stock for one order. */
     private static final String ON_MARKET = "l.status = 'ACTIVE' AND f.verified AND l.available_kg >= l.minimum_kg";
@@ -118,6 +119,7 @@ class ListingReader {
                 row.getBigDecimal("step_kg"), row.getObject("harvest_date", LocalDate.class),
                 Listing.Status.valueOf(row.getString("status")), row.getString("hidden_reason"),
                 row.getTimestamp("created_at").toInstant(), row.getLong("version"),
+                List.of((UUID[]) row.getArray("photos").getArray()),
                 new ListingView.FarmPart(row.getObject("farm_id", UUID.class), row.getString("farm_name"),
                         Region.valueOf(row.getString("region")), row.getString("district")));
     }

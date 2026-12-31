@@ -127,12 +127,12 @@ void main() {
     await press(tester, 'Mahsulot');
     await press(tester, 'Pomidor');
     expect(find.text('Issiqxona pomidori'), findsOneWidget);
-    expect(find.text('Kartoshka'), findsNothing);
+    expect(listed('Kartoshka'), findsNothing);
     await tester.enterText(find.byType(TextField), 'uzum');
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
     await press(tester, 'Filtrlarni tozalash');
-    expect(find.text('Kartoshka'), findsOneWidget);
+    expect(listed('Kartoshka'), findsOneWidget);
     expect(find.text('Issiqxona pomidori'), findsOneWidget);
   });
 
@@ -146,7 +146,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'kartoshka');
     await tester.pump(const Duration(milliseconds: 401));
     await tester.pumpAndSettle();
-    expect(find.text('Kartoshka'), findsOneWidget);
+    expect(listed('Kartoshka'), findsOneWidget);
     expect(find.text('Issiqxona pomidori'), findsNothing);
   });
 
@@ -171,7 +171,7 @@ void main() {
     expect(find.textContaining('Internetga ulanib bo‘lmadi'), findsOneWidget);
     backend.before = null;
     await press(tester, 'Qayta urinish');
-    expect(find.text('Kartoshka'), findsOneWidget);
+    expect(listed('Kartoshka'), findsOneWidget);
   });
 
   testWidgets('A buyer cancels an order and has to say why', (tester) async {
@@ -289,6 +289,7 @@ void main() {
     phone(tester);
     final names = tester.ensureSemantics();
     final backend = FakeBackend()..addBusiness();
+    backend.listings.first['photos'] = ['a', 'b'];
     await tester.pumpWidget(await backend.app(signedIn: true));
     await tester.pumpAndSettle();
     Future<void> check() async {

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/app_state.dart';
@@ -78,7 +79,7 @@ class _HomeState extends State<Home> {
         if (!popped) state.open(state.tabs.first);
       },
       child: Scaffold(
-        body: IndexedStack(index: state.tab.index, children: [
+        body: _BelowClock(green: state.tab == HomeTab.market, child: IndexedStack(index: state.tab.index, children: [
           for (final tab in HomeTab.values)
             if (!_opened.contains(tab))
               const SizedBox.shrink()
@@ -90,7 +91,7 @@ class _HomeState extends State<Home> {
                 HomeTab.produce => const ProduceScreen(),
                 HomeTab.account => const AccountScreen(),
               },
-        ]),
+        ])),
         bottomNavigationBar: DecoratedBox(
           decoration: const BoxDecoration(border: Border(top: BorderSide(color: Hosil.line))),
           child: NavigationBar(
@@ -120,4 +121,21 @@ class _HomeState extends State<Home> {
       ),
     );
   }
+}
+
+/// Keeps the phone's clock and icons on a plain strip, so that nothing slides under them.
+class _BelowClock extends StatelessWidget {
+  const _BelowClock({required this.green, required this.child});
+
+  final bool green;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: green ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+        child: ColoredBox(
+          color: green ? Hosil.green : Colors.white,
+          child: SafeArea(bottom: false, child: Material(color: Colors.white, child: child)),
+        ),
+      );
 }

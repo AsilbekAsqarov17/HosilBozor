@@ -6,9 +6,11 @@ import '../data/amount.dart';
 import '../data/api.dart';
 import '../data/app_state.dart';
 import '../data/models.dart';
+import '../data/photo_picker.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/form_screen.dart';
+import '../widgets/photo_field.dart';
 
 /// Adds produce to one of [farms], or changes [listing].
 ///
@@ -44,7 +46,8 @@ class _ListingFormState extends State<ListingForm> {
   String? _farmId;
   Category? _category;
   DateTime? _harvestDate;
-  late bool _paused = _listing?.status == ListingStatus.paused;
+  late bool _paused = widget.listing?.status == ListingStatus.paused;
+  late List<FormPhoto> _photos = _saved(widget.listing);
 
   Timer? _typing;
   bool _changed = false;
@@ -72,6 +75,7 @@ class _ListingFormState extends State<ListingForm> {
       _category = widget.categories.where((category) => category.id == draft['categoryId']).firstOrNull;
       _harvestDate = DateTime.tryParse(draft['harvestDate'] ?? '');
     }
+    _findLostPhotos();
     if (!widget.farms.any((farm) => farm.id == _farmId)) {
       _farmId = widget.farms.length == 1 ? widget.farms.single.id : null;
     }
@@ -88,6 +92,15 @@ class _ListingFormState extends State<ListingForm> {
     }
     super.dispose();
   }
+
+  /// The camera needs a lot of memory, so the phone may have closed the app while it was open.
+  Future<void> _findLostPhotos() async {
+    final lost = await PhotoPicker.lost();
+    if (!mounted || lost.isEmpty) return;
+    setState(() => _photos = [..._photos, ...lost.map(FormPhoto.picked)].take(PhotoField.most).toList());
+  }
+
+  static List<FormPhoto> _saved(Listing? listing) => [...?listing?.photos.map(FormPhoto.saved)];
 
   static Map<String, String> _words(Listing listing) => {
         'title': listing.title,
@@ -129,6 +142,7 @@ class _ListingFormState extends State<ListingForm> {
       _fromDraft = false;
       _category = null;
       _harvestDate = null;
+      _photos = [];
       _write({for (final name in _names) name: ''});
     });
     _forgetDraft();
@@ -153,7 +167,32 @@ class _ListingFormState extends State<ListingForm> {
         paused: _paused,
       );
 
-  Future<Listing> _save() => _listing == null ? _add() : _change(_listing!);
+  Future<Listing> _save() async {
+    final saved = _listing == null ? await _add() : await _change(_listing!);
+    // From here on the produce exists. If a photo fails, saving again changes it instead of adding another.
+    if (mounted) setState(() => _listing = saved);
+    return _sendPhotos(saved);
+  }
+
+  Future<Listing> _sendPhotos(Listing listing) async {
+    final text = context.text;
+    final api = _state.api;
+    final wanted = _photos;
+    var now = listing;
+    try {
+      final kept = {for (final photo in wanted) ?photo.id};
+      for (final id in listing.photos.where((id) => !kept.contains(id))) {
+        now = await api.removePhoto(listing.id, id);
+      }
+      for (final photo in wanted) {
+        if (photo.bytes case final bytes?) now = await api.addPhoto(listing.id, bytes, key: photo.key);
+      }
+      return now;
+    } on ApiProblem catch (problem) {
+      final why = problem.isFinal ? problem.message : null;
+      throw ApiProblem('photos', message: [text.photosNotSent, ?why].join(' '));
+    }
+  }
 
   Future<Listing> _add() async {
     final text = context.text;
@@ -217,6 +256,7 @@ class _ListingFormState extends State<ListingForm> {
             text.listingHidden,
             if (listing!.hiddenReason != null) text.reasonGiven(listing.hiddenReason!),
           ].join('. ')),
+        PhotoField(_photos, onChanged: (photos) => setState(() => _photos = photos)),
         KeyedSubtree(
           key: ValueKey(_round),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 16, children: [

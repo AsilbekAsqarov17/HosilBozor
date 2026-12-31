@@ -65,6 +65,7 @@ class Listing {
         status = ListingStatus.values.firstWhere((status) => status.code == json['status']),
         hiddenReason = json['hiddenReason'],
         version = json['version'],
+        photos = List<String>.from(json['photos']),
         farmName = json['farm']['name'],
         region = Region.of(json['farm']['region']),
         district = json['farm']['district'];
@@ -83,6 +84,9 @@ class Listing {
 
   /// Rises with every change, so that an old screen cannot overwrite stock an order has reserved.
   final int version;
+
+  /// The ids of its photos. The first one stands for the listing.
+  final List<String> photos;
   final String farmName;
   final Region region;
   final String district;

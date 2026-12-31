@@ -84,8 +84,9 @@ class _ProduceState extends State<_Produce> with RefreshOnReturn {
       if (!mounted) return;
       final form = ListingForm.add(farms: [for (final (farm, _) in _farms!) farm], categories: categories, draft: draft);
       final added = await form.open(context);
-      if (added == null || !mounted) return;
-      context.say(context.text.produceAdded);
+      if (!mounted) return;
+      if (added != null) context.say(context.text.produceAdded);
+      // Without its photos, the produce may be there even if the farmer went back.
       refresh();
     } on ApiProblem catch (problem) {
       if (mounted) context.say(problemText(context.text, problem));
@@ -191,7 +192,7 @@ class _ProduceRow extends StatelessWidget {
         child: Row(children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: SizedBox.square(dimension: 64, child: ProducePicture(listing.categoryId, size: 48)),
+            child: SizedBox.square(dimension: 64, child: ProducePicture(listing, size: 48)),
           ),
           const SizedBox(width: 14),
           Expanded(

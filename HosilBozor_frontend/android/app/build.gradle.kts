@@ -27,9 +27,17 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["appLabel"] = "Hosil Bozor"
     }
 
     buildTypes {
+        // Test builds have their own ID, so that they never replace the real app and its data on a phone.
+        configureEach {
+            if (name != "release") {
+                applicationIdSuffix = ".dev"
+                manifestPlaceholders["appLabel"] = "Hosil Bozor (test)"
+            }
+        }
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.

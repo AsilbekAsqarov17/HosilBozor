@@ -11,6 +11,11 @@ spring:
       ddl-auto: validate
     properties:
       hibernate.jdbc.time_zone: UTC
+  servlet:
+    multipart:
+      # The app sends photos of well under 1 MB.
+      max-file-size: 10MB
+      max-request-size: 11MB
   messages:
     basename: messages
     encoding: UTF-8
@@ -42,3 +47,6 @@ hosil:
     answer-within: 24h
     expiry-check-every: 1m
     max-unanswered-per-person: 10
+  photos:
+    folder: ${HOSIL_PHOTO_FOLDER}
+    max-per-listing: 5

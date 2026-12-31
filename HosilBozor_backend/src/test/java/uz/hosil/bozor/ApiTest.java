@@ -35,7 +35,10 @@ import uz.hosil.bozor.shared.ApiException;
 @SpringBootTest(properties = {
         "hosil.auth.secret=test-secret-that-is-longer-than-32-bytes",
         "hosil.auth.codes-per-address-per-hour=30",
-        "hosil.orders.expiry-check-every=100ms"})
+        // Wins over a real token on this computer, so that tests never write to real people.
+        "hosil.telegram.token=false",
+        "hosil.orders.expiry-check-every=100ms",
+        "hosil.photos.folder=target/test-photos"})
 @AutoConfigureMockMvc
 @Import(ApiTest.Setup.class)
 abstract class ApiTest {

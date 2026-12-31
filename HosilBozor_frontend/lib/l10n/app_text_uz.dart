@@ -662,4 +662,53 @@ class AppTextUz extends AppText {
     });
     return '$_temp0';
   }
+
+  @override
+  String get photos => 'Rasmlar';
+
+  @override
+  String photosHelp(int count) {
+    return '$count tagacha rasm. Birinchisi bozorda ko‘rinadi.';
+  }
+
+  @override
+  String get addPhoto => 'Rasm qo‘shish';
+
+  @override
+  String get takePhoto => 'Suratga olish';
+
+  @override
+  String get choosePhotos => 'Galereyadan tanlash';
+
+  @override
+  String get removePhoto => 'Rasmni olib tashlash';
+
+  @override
+  String photoOf(int number, int count) {
+    return '$number-rasm, jami $count ta';
+  }
+
+  @override
+  String get photoProblem =>
+      'Rasmni ochib bo‘lmadi. Boshqa rasmni sinab ko‘ring.';
+
+  @override
+  String get photosNotSent =>
+      'Mahsulot saqlandi, lekin rasmlar to‘liq yuborilmadi. Yana «Saqlash»ni bosing.';
+
+  @override
+  String get verifiedFarm => 'Tekshirilgan xo‘jalik';
+
+  @override
+  String get otherProducts => 'Boshqalar';
+
+  @override
+  String inStock(String amount) {
+    return '$amount kg bor';
+  }
+
+  @override
+  String harvested(String date) {
+    return 'Hosil: $date';
+  }
 }

@@ -195,5 +195,18 @@
   "selling": "Продаю",
   "sellingFor": "Для хозяйств, которые продают урожай оптом",
   "accountSellSignIn": "Войдите, чтобы добавить хозяйство и продукты.",
-  "regionName": "{code, select, ANDIJAN{Андижан} BUKHARA{Бухара} FERGANA{Фергана} JIZZAKH{Джизак} KARAKALPAKSTAN{Каракалпакстан} KASHKADARYA{Кашкадарья} KHOREZM{Хорезм} NAMANGAN{Наманган} NAVOI{Навои} SAMARKAND{Самарканд} SIRDARYA{Сырдарья} SURKHANDARYA{Сурхандарья} TASHKENT_CITY{город Ташкент} TASHKENT_REGION{Ташкентская область} other{}}"
+  "regionName": "{code, select, ANDIJAN{Андижан} BUKHARA{Бухара} FERGANA{Фергана} JIZZAKH{Джизак} KARAKALPAKSTAN{Каракалпакстан} KASHKADARYA{Кашкадарья} KHOREZM{Хорезм} NAMANGAN{Наманган} NAVOI{Навои} SAMARKAND{Самарканд} SIRDARYA{Сырдарья} SURKHANDARYA{Сурхандарья} TASHKENT_CITY{город Ташкент} TASHKENT_REGION{Ташкентская область} other{}}",
+  "photos": "Фото",
+  "photosHelp": "До {count} фото. Первое видно на рынке.",
+  "addPhoto": "Добавить фото",
+  "takePhoto": "Сфотографировать",
+  "choosePhotos": "Выбрать из галереи",
+  "removePhoto": "Убрать фото",
+  "photoOf": "Фото {number} из {count}",
+  "photoProblem": "Не удалось открыть фото. Попробуйте другое.",
+  "photosNotSent": "Продукт сохранён, но не все фото отправлены. Нажмите «Сохранить» ещё раз.",
+  "verifiedFarm": "Проверенное хозяйство",
+  "otherProducts": "Другие",
+  "inStock": "{amount} кг в наличии",
+  "harvested": "Сбор: {date}"
 }
