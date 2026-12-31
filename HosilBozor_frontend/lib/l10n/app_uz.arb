@@ -181,7 +181,7 @@
   "accountTitle": "Hosil hisobingiz",
   "accountSignIn": "Buyurtma berish va biznesingizni qo‘shish uchun kiring.",
   "yourName": "Ismingiz",
-  "nameHint": "Fermer sizni shu ism bilan ko‘radi",
+  "nameHint": "Boshqalar sizni shu ism bilan ko‘radi",
   "nameMissing": "Ism qo‘shish",
   "language": "Til",
   "businesses": "Bizneslarim",
@@ -191,6 +191,97 @@
   "tryAgain": "Qayta urinish",
   "noConnection": "Internetga ulanib bo‘lmadi. Aloqani tekshirib, qayta urinib ko‘ring.",
   "unknownProblem": "Xatolik yuz berdi. Keyinroq qayta urinib ko‘ring.",
+  "tabProduce": "Mahsulotlarim",
+  "salesTitle": "Kelgan buyurtmalar",
+  "salesSignIn": "Xo‘jaligingizga kelgan buyurtmalarni ko‘rish uchun kiring.",
+  "salesEmpty": "Hali buyurtma yo‘q. Xaridorlar sizni mahsulotlaringiz orqali topadi.",
+  "seeProduce": "Mahsulotlarimni ko‘rish",
+  "answerBy": "Javob muddati: {time}",
+  "@answerBy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newOrder": "Yangi buyurtma",
+  "sellerWaiting": "Shu miqdorni bera olsangiz, qabul qiling. Javob muddati: {time}.",
+  "@sellerWaiting": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerAccepted": "Mahsulotni topshirishga tayyorlang.",
+  "sellerReady": "Xaridor kelib olib ketishi mumkin. U olganini tasdiqlagach, buyurtma yopiladi.",
+  "sellerOnTheWay": "Mahsulot xaridorga yo‘lda. U olganini tasdiqlagach, buyurtma yopiladi.",
+  "sellerReceived": "Xaridor mahsulotni oldi.",
+  "sellerDeclined": "Siz buyurtmani rad etdingiz. Mahsulot bozorga qaytdi.",
+  "sellerExpired": "Buyurtmaga vaqtida javob berilmadi. Mahsulot bozorga qaytdi.",
+  "buyerCollects": "Xaridor olib ketadi",
+  "youDeliver": "O‘zingiz yetkazasiz",
+  "buyerContact": "Aloqa uchun",
+  "acceptOrder": "Qabul qilish",
+  "declineOrder": "Rad etish",
+  "declineReason": "Nega rad etyapsiz? Xaridor buni ko‘radi.",
+  "optional": "Yozish shart emas.",
+  "markReady": "Tayyor deb belgilash",
+  "markOnTheWay": "Yo‘lga chiqdi deb belgilash",
+  "callBuyer": "Xaridorga qo‘ng‘iroq qilish",
+  "cancelReasonSeller": "Nega bekor qilyapsiz? Xaridor buni ko‘radi.",
+  "produceSignIn": "Mahsulot sotish uchun kiring.",
+  "needFarm": "Mahsulot sotish uchun avval xo‘jaligingizni qo‘shing.",
+  "addFarm": "Xo‘jalik qo‘shish",
+  "editFarm": "Xo‘jalikni o‘zgartirish",
+  "farms": "Xo‘jaliklarim",
+  "farmName": "Xo‘jalik nomi",
+  "district": "Tuman",
+  "pickupPoint": "Olib ketish joyi",
+  "pickupPointHint": "Qishloq, ko‘cha yoki mo‘ljal",
+  "farmPending": "Tekshirilmoqda",
+  "farmVerified": "Tasdiqlangan",
+  "farmRejected": "Tasdiqlanmadi",
+  "farmPendingHelp": "Xodimlarimiz xo‘jalikni tekshirmoqda. Tasdiqlangach, mahsulotlaringiz bozorda ko‘rinadi.",
+  "farmRejectedHelp": "Xo‘jalik tasdiqlanmadi. Ma’lumotlarni tuzatib saqlang, biz qayta tekshiramiz.",
+  "noProduce": "Bu xo‘jalikda hali mahsulot yo‘q.",
+  "addProduce": "Mahsulot qo‘shish",
+  "editProduce": "Mahsulotni o‘zgartirish",
+  "listingOnSale": "Sotuvda",
+  "listingPaused": "To‘xtatilgan",
+  "listingHidden": "Xodimlar yashirgan",
+  "listingSoldOut": "Qolmagan",
+  "listingNotYet": "Hali bozorda emas",
+  "produceName": "Nomi",
+  "priceField": "1 kg narxi, so‘m",
+  "availableField": "Mavjud, kg",
+  "minimumField": "Eng kam buyurtma, kg",
+  "stepField": "Qo‘shish qadami, kg",
+  "stepHelp": "Xaridor eng kam miqdorga shuncha kg dan qo‘shadi.",
+  "description": "Tavsif (shart emas)",
+  "numberWrong": "Son bilan yozing, masalan 1 500.",
+  "minimumTooBig": "Eng kam buyurtma mavjud miqdordan ko‘p bo‘lmasin.",
+  "onSaleAsk": "Bozorda ko‘rinsinmi?",
+  "sellNow": "Ha, sotuvda",
+  "pauseNow": "Yo‘q, vaqtincha to‘xtatish",
+  "stockChanged": "Siz yozayotganda miqdor o‘zgardi. Hozir {amount} kg bor. Tekshirib, qayta saqlang.",
+  "@stockChanged": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unsureProduce": "Internet uzildi, mahsulot saqlanganini bilmaymiz. Qayta bosing: ikkinchi marta qo‘shilmaydi.",
+  "draftKept": "Avval yozganlaringiz saqlab qolindi.",
+  "startOver": "Boshidan boshlash",
+  "produceAdded": "Mahsulot qo‘shildi.",
+  "tradeAsk": "Hosil Bozorda nima qilasiz?",
+  "buying": "Sotib olaman",
+  "buyingFor": "Do‘kon, restoran va ulgurji savdogarlar uchun",
+  "selling": "Sotaman",
+  "sellingFor": "Hosilini ulgurji sotadigan xo‘jaliklar uchun",
+  "accountSellSignIn": "Xo‘jaligingiz va mahsulotlaringizni qo‘shish uchun kiring.",
   "regionName": "{code, select, ANDIJAN{Andijon} BUKHARA{Buxoro} FERGANA{Farg‘ona} JIZZAKH{Jizzax} KARAKALPAKSTAN{Qoraqalpog‘iston} KASHKADARYA{Qashqadaryo} KHOREZM{Xorazm} NAMANGAN{Namangan} NAVOI{Navoiy} SAMARKAND{Samarqand} SIRDARYA{Sirdaryo} SURKHANDARYA{Surxondaryo} TASHKENT_CITY{Toshkent shahri} TASHKENT_REGION{Toshkent viloyati} other{}}",
   "@regionName": {
     "placeholders": {

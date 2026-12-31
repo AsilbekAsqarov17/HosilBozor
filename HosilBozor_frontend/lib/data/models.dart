@@ -40,6 +40,17 @@ class Category {
   String name(String language) => language == 'ru' ? nameRu : nameUz;
 }
 
+/// Hidden means that staff took it off the market.
+enum ListingStatus {
+  active('ACTIVE'),
+  paused('PAUSED'),
+  hidden('HIDDEN');
+
+  const ListingStatus(this.code);
+
+  final String code;
+}
+
 class Listing {
   Listing.from(Json json)
       : id = json['id'],
@@ -51,6 +62,9 @@ class Listing {
         minimum = Amount.of(json['minimumKg']),
         step = Amount.of(json['stepKg']),
         harvestDate = DateTime.parse(json['harvestDate']),
+        status = ListingStatus.values.firstWhere((status) => status.code == json['status']),
+        hiddenReason = json['hiddenReason'],
+        version = json['version'],
         farmName = json['farm']['name'],
         region = Region.of(json['farm']['region']),
         district = json['farm']['district'];
@@ -64,6 +78,11 @@ class Listing {
   final Amount minimum;
   final Amount step;
   final DateTime harvestDate;
+  final ListingStatus status;
+  final String? hiddenReason;
+
+  /// Rises with every change, so that an old screen cannot overwrite stock an order has reserved.
+  final int version;
   final String farmName;
   final Region region;
   final String district;
@@ -80,6 +99,93 @@ class Listing {
   }
 
   Amount _stepsAbove(int steps) => Amount(minimum.hundredths + steps * step.hundredths);
+}
+
+/// What a farmer writes about produce.
+class Produce {
+  const Produce({
+    required this.title,
+    required this.description,
+    required this.pricePerKg,
+    required this.available,
+    required this.minimum,
+    required this.step,
+    required this.harvestDate,
+    this.paused = false,
+  });
+
+  Produce.of(Listing listing)
+      : title = listing.title,
+        description = listing.description ?? '',
+        pricePerKg = listing.pricePerKg,
+        available = listing.available,
+        minimum = listing.minimum,
+        step = listing.step,
+        harvestDate = listing.harvestDate,
+        paused = listing.status == ListingStatus.paused;
+
+  final String title;
+
+  /// Empty when there is none.
+  final String description;
+  final Amount pricePerKg;
+  final Amount available;
+  final Amount minimum;
+  final Amount step;
+  final DateTime harvestDate;
+  final bool paused;
+
+  Json toJson() => {
+        'title': title,
+        'description': description,
+        'pricePerKg': pricePerKg.toJson(),
+        'availableKg': available.toJson(),
+        'minimumKg': minimum.toJson(),
+        'stepKg': step.toJson(),
+        'harvestDate': harvestDate.toIso8601String().substring(0, 10),
+      };
+
+  /// Only what differs from [listing], so that other changes to it stay.
+  Json changesTo(Listing listing) {
+    final before = Produce.of(listing);
+    final old = before.toJson();
+    final changes = {
+      for (final MapEntry(:key, :value) in toJson().entries)
+        if (value != old[key]) key: value,
+      if (paused != before.paused) 'paused': paused,
+    };
+    return {...changes, if (changes.containsKey('availableKg')) 'version': listing.version};
+  }
+}
+
+enum FarmStatus {
+  pending('PENDING'),
+  verified('VERIFIED'),
+  rejected('REJECTED');
+
+  const FarmStatus(this.code);
+
+  final String code;
+}
+
+/// A farm as its own members see it.
+class Farm {
+  Farm.from(Json json)
+      : id = json['id'],
+        name = json['name'],
+        region = Region.of(json['region']),
+        district = json['district'],
+        pickupPoint = json['pickupPoint'],
+        status = FarmStatus.values.firstWhere((status) => status.code == json['status']),
+        rejectionReason = json['rejectionReason'];
+
+  final String id;
+  final String name;
+  final Region region;
+  final String district;
+  final String pickupPoint;
+  final FarmStatus status;
+  final String? rejectionReason;
 }
 
 class PageOf<T> {
@@ -180,6 +286,7 @@ enum OrderStatus { waiting, accepted, readyForPickup, onTheWay, received, declin
 class Order {
   Order.from(Json json)
       : id = json['id'],
+        sold = json['side'] == 'FARM',
         productName = json['productName'],
         quantity = Amount.of(json['quantityKg']),
         pricePerKg = Amount.of(json['pricePerKg']),
@@ -197,6 +304,9 @@ class Order {
         status = _status(json['state'], json['delivery']['state']);
 
   final String id;
+
+  /// True for the farm that sells, false for the business that buys.
+  final bool sold;
   final String productName;
   final Amount quantity;
   final Amount pricePerKg;
@@ -216,8 +326,12 @@ class Order {
   final OrderStatus status;
 
   bool get ended => status.index > OrderStatus.received.index;
-  bool get canCancel => !ended && status != OrderStatus.received;
-  bool get canReceive => canCancel && status != OrderStatus.waiting;
+  bool get canAnswer => sold && status == OrderStatus.waiting;
+  bool get canHandOver => sold && status == OrderStatus.accepted;
+
+  /// The farm declines a new order instead of cancelling it.
+  bool get canCancel => !ended && status != OrderStatus.received && !canAnswer;
+  bool get canReceive => !sold && canCancel && status != OrderStatus.waiting;
 
   static OrderStatus _status(String state, String delivery) => switch (state) {
         'PLACED' => OrderStatus.waiting,

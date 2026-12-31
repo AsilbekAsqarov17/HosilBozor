@@ -787,7 +787,7 @@ abstract class AppText {
   /// No description provided for @nameHint.
   ///
   /// In uz, this message translates to:
-  /// **'Fermer sizni shu ism bilan ko‘radi'**
+  /// **'Boshqalar sizni shu ism bilan ko‘radi'**
   String get nameHint;
 
   /// No description provided for @nameMissing.
@@ -843,6 +843,426 @@ abstract class AppText {
   /// In uz, this message translates to:
   /// **'Xatolik yuz berdi. Keyinroq qayta urinib ko‘ring.'**
   String get unknownProblem;
+
+  /// No description provided for @tabProduce.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulotlarim'**
+  String get tabProduce;
+
+  /// No description provided for @salesTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kelgan buyurtmalar'**
+  String get salesTitle;
+
+  /// No description provided for @salesSignIn.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xo‘jaligingizga kelgan buyurtmalarni ko‘rish uchun kiring.'**
+  String get salesSignIn;
+
+  /// No description provided for @salesEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali buyurtma yo‘q. Xaridorlar sizni mahsulotlaringiz orqali topadi.'**
+  String get salesEmpty;
+
+  /// No description provided for @seeProduce.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulotlarimni ko‘rish'**
+  String get seeProduce;
+
+  /// No description provided for @answerBy.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob muddati: {time}'**
+  String answerBy(String time);
+
+  /// No description provided for @newOrder.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi buyurtma'**
+  String get newOrder;
+
+  /// No description provided for @sellerWaiting.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shu miqdorni bera olsangiz, qabul qiling. Javob muddati: {time}.'**
+  String sellerWaiting(String time);
+
+  /// No description provided for @sellerAccepted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulotni topshirishga tayyorlang.'**
+  String get sellerAccepted;
+
+  /// No description provided for @sellerReady.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaridor kelib olib ketishi mumkin. U olganini tasdiqlagach, buyurtma yopiladi.'**
+  String get sellerReady;
+
+  /// No description provided for @sellerOnTheWay.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulot xaridorga yo‘lda. U olganini tasdiqlagach, buyurtma yopiladi.'**
+  String get sellerOnTheWay;
+
+  /// No description provided for @sellerReceived.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaridor mahsulotni oldi.'**
+  String get sellerReceived;
+
+  /// No description provided for @sellerDeclined.
+  ///
+  /// In uz, this message translates to:
+  /// **'Siz buyurtmani rad etdingiz. Mahsulot bozorga qaytdi.'**
+  String get sellerDeclined;
+
+  /// No description provided for @sellerExpired.
+  ///
+  /// In uz, this message translates to:
+  /// **'Buyurtmaga vaqtida javob berilmadi. Mahsulot bozorga qaytdi.'**
+  String get sellerExpired;
+
+  /// No description provided for @buyerCollects.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaridor olib ketadi'**
+  String get buyerCollects;
+
+  /// No description provided for @youDeliver.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘zingiz yetkazasiz'**
+  String get youDeliver;
+
+  /// No description provided for @buyerContact.
+  ///
+  /// In uz, this message translates to:
+  /// **'Aloqa uchun'**
+  String get buyerContact;
+
+  /// No description provided for @acceptOrder.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qabul qilish'**
+  String get acceptOrder;
+
+  /// No description provided for @declineOrder.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rad etish'**
+  String get declineOrder;
+
+  /// No description provided for @declineReason.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nega rad etyapsiz? Xaridor buni ko‘radi.'**
+  String get declineReason;
+
+  /// No description provided for @optional.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yozish shart emas.'**
+  String get optional;
+
+  /// No description provided for @markReady.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tayyor deb belgilash'**
+  String get markReady;
+
+  /// No description provided for @markOnTheWay.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yo‘lga chiqdi deb belgilash'**
+  String get markOnTheWay;
+
+  /// No description provided for @callBuyer.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaridorga qo‘ng‘iroq qilish'**
+  String get callBuyer;
+
+  /// No description provided for @cancelReasonSeller.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nega bekor qilyapsiz? Xaridor buni ko‘radi.'**
+  String get cancelReasonSeller;
+
+  /// No description provided for @produceSignIn.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulot sotish uchun kiring.'**
+  String get produceSignIn;
+
+  /// No description provided for @needFarm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulot sotish uchun avval xo‘jaligingizni qo‘shing.'**
+  String get needFarm;
+
+  /// No description provided for @addFarm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xo‘jalik qo‘shish'**
+  String get addFarm;
+
+  /// No description provided for @editFarm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xo‘jalikni o‘zgartirish'**
+  String get editFarm;
+
+  /// No description provided for @farms.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xo‘jaliklarim'**
+  String get farms;
+
+  /// No description provided for @farmName.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xo‘jalik nomi'**
+  String get farmName;
+
+  /// No description provided for @district.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tuman'**
+  String get district;
+
+  /// No description provided for @pickupPoint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Olib ketish joyi'**
+  String get pickupPoint;
+
+  /// No description provided for @pickupPointHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qishloq, ko‘cha yoki mo‘ljal'**
+  String get pickupPointHint;
+
+  /// No description provided for @farmPending.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshirilmoqda'**
+  String get farmPending;
+
+  /// No description provided for @farmVerified.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tasdiqlangan'**
+  String get farmVerified;
+
+  /// No description provided for @farmRejected.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tasdiqlanmadi'**
+  String get farmRejected;
+
+  /// No description provided for @farmPendingHelp.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xodimlarimiz xo‘jalikni tekshirmoqda. Tasdiqlangach, mahsulotlaringiz bozorda ko‘rinadi.'**
+  String get farmPendingHelp;
+
+  /// No description provided for @farmRejectedHelp.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xo‘jalik tasdiqlanmadi. Ma’lumotlarni tuzatib saqlang, biz qayta tekshiramiz.'**
+  String get farmRejectedHelp;
+
+  /// No description provided for @noProduce.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu xo‘jalikda hali mahsulot yo‘q.'**
+  String get noProduce;
+
+  /// No description provided for @addProduce.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulot qo‘shish'**
+  String get addProduce;
+
+  /// No description provided for @editProduce.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulotni o‘zgartirish'**
+  String get editProduce;
+
+  /// No description provided for @listingOnSale.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sotuvda'**
+  String get listingOnSale;
+
+  /// No description provided for @listingPaused.
+  ///
+  /// In uz, this message translates to:
+  /// **'To‘xtatilgan'**
+  String get listingPaused;
+
+  /// No description provided for @listingHidden.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xodimlar yashirgan'**
+  String get listingHidden;
+
+  /// No description provided for @listingSoldOut.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qolmagan'**
+  String get listingSoldOut;
+
+  /// No description provided for @listingNotYet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali bozorda emas'**
+  String get listingNotYet;
+
+  /// No description provided for @produceName.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nomi'**
+  String get produceName;
+
+  /// No description provided for @priceField.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 kg narxi, so‘m'**
+  String get priceField;
+
+  /// No description provided for @availableField.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mavjud, kg'**
+  String get availableField;
+
+  /// No description provided for @minimumField.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eng kam buyurtma, kg'**
+  String get minimumField;
+
+  /// No description provided for @stepField.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qo‘shish qadami, kg'**
+  String get stepField;
+
+  /// No description provided for @stepHelp.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaridor eng kam miqdorga shuncha kg dan qo‘shadi.'**
+  String get stepHelp;
+
+  /// No description provided for @description.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tavsif (shart emas)'**
+  String get description;
+
+  /// No description provided for @numberWrong.
+  ///
+  /// In uz, this message translates to:
+  /// **'Son bilan yozing, masalan 1 500.'**
+  String get numberWrong;
+
+  /// No description provided for @minimumTooBig.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eng kam buyurtma mavjud miqdordan ko‘p bo‘lmasin.'**
+  String get minimumTooBig;
+
+  /// No description provided for @onSaleAsk.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bozorda ko‘rinsinmi?'**
+  String get onSaleAsk;
+
+  /// No description provided for @sellNow.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ha, sotuvda'**
+  String get sellNow;
+
+  /// No description provided for @pauseNow.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yo‘q, vaqtincha to‘xtatish'**
+  String get pauseNow;
+
+  /// No description provided for @stockChanged.
+  ///
+  /// In uz, this message translates to:
+  /// **'Siz yozayotganda miqdor o‘zgardi. Hozir {amount} kg bor. Tekshirib, qayta saqlang.'**
+  String stockChanged(String amount);
+
+  /// No description provided for @unsureProduce.
+  ///
+  /// In uz, this message translates to:
+  /// **'Internet uzildi, mahsulot saqlanganini bilmaymiz. Qayta bosing: ikkinchi marta qo‘shilmaydi.'**
+  String get unsureProduce;
+
+  /// No description provided for @draftKept.
+  ///
+  /// In uz, this message translates to:
+  /// **'Avval yozganlaringiz saqlab qolindi.'**
+  String get draftKept;
+
+  /// No description provided for @startOver.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshidan boshlash'**
+  String get startOver;
+
+  /// No description provided for @produceAdded.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulot qo‘shildi.'**
+  String get produceAdded;
+
+  /// No description provided for @tradeAsk.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hosil Bozorda nima qilasiz?'**
+  String get tradeAsk;
+
+  /// No description provided for @buying.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sotib olaman'**
+  String get buying;
+
+  /// No description provided for @buyingFor.
+  ///
+  /// In uz, this message translates to:
+  /// **'Do‘kon, restoran va ulgurji savdogarlar uchun'**
+  String get buyingFor;
+
+  /// No description provided for @selling.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sotaman'**
+  String get selling;
+
+  /// No description provided for @sellingFor.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hosilini ulgurji sotadigan xo‘jaliklar uchun'**
+  String get sellingFor;
+
+  /// No description provided for @accountSellSignIn.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xo‘jaligingiz va mahsulotlaringizni qo‘shish uchun kiring.'**
+  String get accountSellSignIn;
 
   /// No description provided for @regionName.
   ///

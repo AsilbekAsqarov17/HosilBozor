@@ -93,6 +93,30 @@ class Api {
       Business.from(await _send(id == null ? 'POST' : 'PATCH', id == null ? '/businesses' : '/businesses/$id',
           body: {'name': name, 'type': type.code, 'region': region.code, 'address': address}));
 
+  Future<List<Farm>> farms() async => _list(await _send('GET', '/me/farms'), Farm.from);
+
+  /// Adds a farm, or changes the one with this [id].
+  Future<Farm> saveFarm(
+          {String? id,
+          required String name,
+          required Region region,
+          required String district,
+          required String pickupPoint}) async =>
+      Farm.from(await _send(id == null ? 'POST' : 'PATCH', id == null ? '/farms' : '/farms/$id',
+          body: {'name': name, 'region': region.code, 'district': district, 'pickupPoint': pickupPoint}));
+
+  /// Everything the farm sells, also what buyers cannot see now.
+  Future<List<Listing>> farmListings(String farmId) async =>
+      _list(await _send('GET', '/farms/$farmId/listings'), Listing.from);
+
+  Future<Listing> addListing(String farmId, String categoryId, Produce produce) async => Listing.from(await _send(
+      'POST', '/listings', body: {'farmId': farmId, 'categoryId': categoryId, ...produce.toJson()}));
+
+  Future<Listing> changeListing(Listing listing, Produce produce) async {
+    final changes = produce.changesTo(listing);
+    return changes.isEmpty ? listing : Listing.from(await _send('PATCH', '/listings/${listing.id}', body: changes));
+  }
+
   Future<Order> placeOrder(NewOrder order) async {
     final body = order.toJson();
     final text = jsonEncode(body);
@@ -107,15 +131,21 @@ class Api {
     }
   }
 
-  Future<PageOf<Order>> orders({int page = 0}) async =>
-      _page(await _send('GET', '/orders', query: {'as': 'BUYER', 'page': '$page'}), Order.from);
+  /// Orders the person placed, or with [sold] the ones their farms got.
+  Future<PageOf<Order>> orders({bool sold = false, int page = 0}) async =>
+      _page(await _send('GET', '/orders', query: {'as': sold ? 'FARM' : 'BUYER', 'page': '$page'}), Order.from);
 
   Future<Order> order(String id) async => Order.from(await _send('GET', '/orders/$id'));
 
-  Future<Order> cancelOrder(String id, String reason) async =>
-      Order.from(await _send('POST', '/orders/$id/cancel', body: {'reason': reason}));
+  Future<Order> cancelOrder(String id, String reason) => _step(id, 'cancel', {'reason': reason});
+  Future<Order> receiveOrder(String id) => _step(id, 'receive');
+  Future<Order> acceptOrder(String id) => _step(id, 'accept');
+  Future<Order> declineOrder(String id, String reason) => _step(id, 'decline', {'reason': reason});
+  Future<Order> readyOrder(String id) => _step(id, 'ready');
+  Future<Order> dispatchOrder(String id) => _step(id, 'dispatch');
 
-  Future<Order> receiveOrder(String id) async => Order.from(await _send('POST', '/orders/$id/receive'));
+  Future<Order> _step(String id, String step, [Json? body]) async =>
+      Order.from(await _send('POST', '/orders/$id/$step', body: body));
 
   /// [open] calls never carry a session.
   Future<dynamic> _send(String method, String path,

@@ -1,36 +1,78 @@
+import 'dart:convert';
+
 import 'package:flutter/widgets.dart';
 
 import 'api.dart';
 import 'models.dart';
 import 'store.dart';
 
-enum HomeTab { market, orders, account }
+enum HomeTab {
+  market,
+  orders,
+  sales,
+  produce,
+  account;
 
-/// Who is signed in, the chosen language and the open tab.
+  static const buying = [market, orders, account];
+  static const selling = [sales, produce, account];
+}
+
+/// Who is signed in, the chosen language, whether they buy or sell now, and the open tab.
 class AppState extends ChangeNotifier {
   AppState(this.api, this._store) {
     api.onSessionEnded = _ended;
   }
 
   static const _languageKey = 'language';
+  static const _sellingKey = 'selling';
+  static const _draftKey = 'produce_draft';
 
   final Api api;
   final Store _store;
 
   Profile? _me;
   HomeTab _tab = HomeTab.market;
+  bool _selling = false;
+
+  /// Writes one draft at a time, so that an older one never lands last.
+  Future<void> _draftKept = Future.value();
 
   bool get signedIn => api.signedIn;
   String get language => api.language;
   HomeTab get tab => _tab;
+  bool get selling => _selling;
+  List<HomeTab> get tabs => _selling ? HomeTab.selling : HomeTab.buying;
 
   /// Null until it has loaded.
   Profile? get me => _me;
 
   Future<void> restore(String phoneLanguage) async {
     api.language = await _store.read(_languageKey) ?? (phoneLanguage == 'ru' ? 'ru' : 'uz');
+    _selling = await _store.read(_sellingKey) != null;
+    _tab = tabs.first;
     await api.restore();
   }
+
+  /// Changes between buying and selling, and opens the first tab of the new side.
+  Future<void> trade({required bool selling}) async {
+    if (selling == _selling) return;
+    _selling = selling;
+    open(tabs.first);
+    await _store.write(_sellingKey, selling ? 'yes' : null);
+  }
+
+  /// Produce the farmer began to add but has not saved.
+  Future<Json?> readDraft() async {
+    await _draftKept;
+    final draft = await _store.read(_draftKey);
+    return draft == null ? null : jsonDecode(draft);
+  }
+
+  /// Null forgets the draft.
+  Future<void> keepDraft(Json? draft) => _draftKept =
+      _draftKept.then((_) => _store.write(_draftKey, draft == null ? null : jsonEncode(draft))).catchError((Object _) {
+        // The form still works on a phone that cannot keep the draft.
+      });
 
   void open(HomeTab tab) {
     _tab = tab;
@@ -75,7 +117,7 @@ class AppState extends ChangeNotifier {
   Future<void> signOut() async {
     final done = api.signOut();
     _ended();
-    await done;
+    await (done, keepDraft(null)).wait;
   }
 
   void _ended() {

@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hosil_bozor/data/models.dart';
 import 'package:hosil_bozor/theme.dart';
@@ -6,39 +5,10 @@ import 'package:hosil_bozor/widgets/common.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fake_backend.dart';
+import 'helpers.dart';
 
 void main() {
-  setUpAll(() async {
-    final inter = FontLoader('Inter')
-      ..addFont(rootBundle.load('assets/fonts/Inter-Regular.ttf'))
-      ..addFont(rootBundle.load('assets/fonts/Inter-SemiBold.ttf'))
-      ..addFont(rootBundle.load('assets/fonts/Inter-Bold.ttf'));
-    await inter.load();
-  });
-
-  void phone(WidgetTester tester, {Size size = const Size(390, 844), double text = 1}) {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = size;
-    tester.platformDispatcher.textScaleFactorTestValue = text;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
-  }
-
-  Future<void> press(WidgetTester tester, String label) async {
-    if (find.text(label).evaluate().isEmpty) {
-      await tester.scrollUntilVisible(find.text(label), 100, scrollable: find.byType(Scrollable).first);
-    }
-    final target = find.text(label).last;
-    await tester.ensureVisible(target);
-    await tester.pumpAndSettle();
-    await tester.tap(target);
-    await tester.pumpAndSettle();
-  }
-
-  Future<void> back(WidgetTester tester) async {
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-  }
+  setUpAll(loadFonts);
 
   Future<void> openPotatoes(WidgetTester tester) async {
     await tester.pumpAndSettle();

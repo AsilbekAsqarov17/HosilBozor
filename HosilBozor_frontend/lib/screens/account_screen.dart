@@ -4,10 +4,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/api.dart';
 import '../data/app_state.dart';
-import '../data/models.dart';
+import '../l10n/app_text.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'business_form.dart';
+import 'farm_form.dart';
 import 'sign_in_screen.dart';
 
 class AccountScreen extends StatelessWidget {
@@ -38,9 +39,25 @@ class AccountScreen extends StatelessWidget {
       children: [
         Semantics(header: true, child: Text(text.accountTitle, style: Hosil.title)),
         if (state.signedIn)
-          const _SignedIn()
+          _SignedIn(key: ValueKey(state.selling), selling: state.selling)
         else
-          Notice(text.accountSignIn, action: text.signIn, onAction: () => SignInScreen.open(context)),
+          Notice(state.selling ? text.accountSellSignIn : text.accountSignIn,
+              action: text.signIn, onAction: () => SignInScreen.open(context)),
+        Text(text.tradeAsk, style: Hosil.label),
+        const SizedBox(height: 8),
+        for (final (selling, title, subtitle) in [
+          (false, text.buying, text.buyingFor),
+          (true, text.selling, text.sellingFor),
+        ])
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Choice(
+                title: title,
+                subtitle: subtitle,
+                selected: state.selling == selling,
+                onTap: () => state.trade(selling: selling)),
+          ),
+        const SizedBox(height: 16),
         Text(text.language, style: Hosil.label),
         const SizedBox(height: 8),
         for (final (code, name) in const [('uz', 'O‘zbekcha'), ('ru', 'Русский')])
@@ -57,15 +74,21 @@ class AccountScreen extends StatelessWidget {
   }
 }
 
+/// A business that buys or a farm that sells.
+typedef _Place = ({String name, String Function(AppText text) about, Future<Object?> Function() edit});
+
+/// The person's name and phone, with their farms if they are [selling], or else their businesses.
 class _SignedIn extends StatefulWidget {
-  const _SignedIn();
+  const _SignedIn({super.key, required this.selling});
+
+  final bool selling;
 
   @override
   State<_SignedIn> createState() => _SignedInState();
 }
 
 class _SignedInState extends State<_SignedIn> {
-  List<Business>? _businesses;
+  List<_Place>? _places;
   Object? _problem;
 
   @override
@@ -74,16 +97,33 @@ class _SignedInState extends State<_SignedIn> {
     _load();
   }
 
+  Future<List<_Place>> _loadPlaces(Api api) async => widget.selling
+      ? [
+          for (final farm in await api.farms())
+            (
+              name: farm.name,
+              about: (text) => '${text.regionName(farm.region.code)}, ${farmStatusName(text, farm.status)}',
+              edit: () => FarmForm.open(context, farm: farm),
+            ),
+        ]
+      : [
+          for (final business in await api.businesses())
+            (
+              name: business.name,
+              about: (text) => '${businessTypeName(text, business.type)}, ${text.regionName(business.region.code)}',
+              edit: () => BusinessForm.open(context, business: business),
+            ),
+        ];
+
   Future<void> _load() async {
     final state = AppScope.read(context);
     setState(() => _problem = null);
     try {
-      final (businesses, _) =
-          await (state.api.businesses(), state.me == null ? state.loadMe() : Future<void>.value()).wait;
-      if (mounted) setState(() => _businesses = businesses);
+      final (places, _) = await (_loadPlaces(state.api), state.me == null ? state.loadMe() : Future<void>.value()).wait;
+      if (mounted) setState(() => _places = places);
     } on ParallelWaitError catch (error) {
-      final (businesses, me) = error.errors as (AsyncError?, AsyncError?);
-      if (mounted) setState(() => _problem = (businesses ?? me)!.error);
+      final (places, me) = error.errors as (AsyncError?, AsyncError?);
+      if (mounted) setState(() => _problem = (places ?? me)!.error);
     }
   }
 
@@ -98,34 +138,33 @@ class _SignedInState extends State<_SignedIn> {
     }
   }
 
-  Future<void> _edit(Business? business) async {
-    if (await BusinessForm.open(context, business: business) != null && mounted) _load();
+  Future<void> _edit(Future<Object?> Function() open) async {
+    if (await open() != null && mounted) _load();
   }
 
   @override
   Widget build(BuildContext context) {
     final text = context.text;
     final me = AppScope.of(context).me;
-    final businesses = _businesses;
+    final places = _places;
+    final selling = widget.selling;
     if (_problem != null) {
       return Notice(problemText(text, _problem!), action: text.tryAgain, onAction: _load);
     }
-    if (me == null || businesses == null) return const Waiting();
+    if (me == null || places == null) return const Waiting();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: 12),
       _Row(title: me.name ?? text.nameMissing, subtitle: phoneText(me.phone), onTap: _rename),
       const SizedBox(height: 20),
-      Text(text.businesses, style: Hosil.label),
-      for (final business in businesses)
-        _Row(
-          title: business.name,
-          subtitle: '${businessTypeName(text, business.type)}, ${text.regionName(business.region.code)}',
-          onTap: () => _edit(business),
-        ),
+      Text(selling ? text.farms : text.businesses, style: Hosil.label),
+      for (final place in places)
+        _Row(title: place.name, subtitle: place.about(text), onTap: () => _edit(place.edit)),
       Align(
         alignment: AlignmentDirectional.centerStart,
         child: TextButton.icon(
-            onPressed: () => _edit(null), icon: const Icon(Icons.add), label: Text(text.addBusiness)),
+            onPressed: () => _edit(() => selling ? FarmForm.open(context) : BusinessForm.open(context)),
+            icon: const Icon(Icons.add),
+            label: Text(selling ? text.addFarm : text.addBusiness)),
       ),
       const SizedBox(height: 12),
     ]);

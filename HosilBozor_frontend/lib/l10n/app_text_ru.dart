@@ -378,7 +378,7 @@ class AppTextRu extends AppText {
   String get yourName => 'Ваше имя';
 
   @override
-  String get nameHint => 'Это имя увидит фермер';
+  String get nameHint => 'Это имя увидят другие';
 
   @override
   String get nameMissing => 'Добавить имя';
@@ -407,6 +407,233 @@ class AppTextRu extends AppText {
 
   @override
   String get unknownProblem => 'Произошла ошибка. Попробуйте позже.';
+
+  @override
+  String get tabProduce => 'Мои продукты';
+
+  @override
+  String get salesTitle => 'Заказы покупателей';
+
+  @override
+  String get salesSignIn => 'Войдите, чтобы увидеть заказы вашего хозяйства.';
+
+  @override
+  String get salesEmpty =>
+      'Заказов пока нет. Покупатели найдут вас по вашим продуктам.';
+
+  @override
+  String get seeProduce => 'Посмотреть мои продукты';
+
+  @override
+  String answerBy(String time) {
+    return 'Срок ответа: $time';
+  }
+
+  @override
+  String get newOrder => 'Новый заказ';
+
+  @override
+  String sellerWaiting(String time) {
+    return 'Примите заказ, если можете поставить это количество. Срок ответа: $time.';
+  }
+
+  @override
+  String get sellerAccepted => 'Подготовьте продукт к передаче.';
+
+  @override
+  String get sellerReady =>
+      'Покупатель может забрать заказ. Когда он подтвердит получение, заказ закроется.';
+
+  @override
+  String get sellerOnTheWay =>
+      'Продукт в пути к покупателю. Когда он подтвердит получение, заказ закроется.';
+
+  @override
+  String get sellerReceived => 'Покупатель получил заказ.';
+
+  @override
+  String get sellerDeclined => 'Вы отклонили заказ. Продукт вернулся на рынок.';
+
+  @override
+  String get sellerExpired =>
+      'На заказ не ответили вовремя. Продукт вернулся на рынок.';
+
+  @override
+  String get buyerCollects => 'Покупатель заберёт сам';
+
+  @override
+  String get youDeliver => 'Вы привозите сами';
+
+  @override
+  String get buyerContact => 'Контактное лицо';
+
+  @override
+  String get acceptOrder => 'Принять заказ';
+
+  @override
+  String get declineOrder => 'Отклонить';
+
+  @override
+  String get declineReason =>
+      'Почему вы отклоняете заказ? Покупатель это увидит.';
+
+  @override
+  String get optional => 'Необязательно.';
+
+  @override
+  String get markReady => 'Отметить, что заказ готов';
+
+  @override
+  String get markOnTheWay => 'Отметить, что заказ в пути';
+
+  @override
+  String get callBuyer => 'Позвонить покупателю';
+
+  @override
+  String get cancelReasonSeller =>
+      'Почему вы отменяете? Покупатель это увидит.';
+
+  @override
+  String get produceSignIn => 'Войдите, чтобы продавать продукты.';
+
+  @override
+  String get needFarm => 'Чтобы продавать, сначала добавьте своё хозяйство.';
+
+  @override
+  String get addFarm => 'Добавить хозяйство';
+
+  @override
+  String get editFarm => 'Изменить хозяйство';
+
+  @override
+  String get farms => 'Мои хозяйства';
+
+  @override
+  String get farmName => 'Название хозяйства';
+
+  @override
+  String get district => 'Район';
+
+  @override
+  String get pickupPoint => 'Место выдачи';
+
+  @override
+  String get pickupPointHint => 'Село, улица или ориентир';
+
+  @override
+  String get farmPending => 'На проверке';
+
+  @override
+  String get farmVerified => 'Подтверждено';
+
+  @override
+  String get farmRejected => 'Не подтверждено';
+
+  @override
+  String get farmPendingHelp =>
+      'Мы проверяем хозяйство. После подтверждения ваши продукты появятся на рынке.';
+
+  @override
+  String get farmRejectedHelp =>
+      'Хозяйство не подтверждено. Исправьте данные и сохраните, мы проверим снова.';
+
+  @override
+  String get noProduce => 'В этом хозяйстве пока нет продуктов.';
+
+  @override
+  String get addProduce => 'Добавить продукт';
+
+  @override
+  String get editProduce => 'Изменить продукт';
+
+  @override
+  String get listingOnSale => 'В продаже';
+
+  @override
+  String get listingPaused => 'Остановлено';
+
+  @override
+  String get listingHidden => 'Скрыто сотрудниками';
+
+  @override
+  String get listingSoldOut => 'Закончилось';
+
+  @override
+  String get listingNotYet => 'Ещё не на рынке';
+
+  @override
+  String get produceName => 'Название';
+
+  @override
+  String get priceField => 'Цена за 1 кг, сум';
+
+  @override
+  String get availableField => 'В наличии, кг';
+
+  @override
+  String get minimumField => 'Минимальный заказ, кг';
+
+  @override
+  String get stepField => 'Шаг заказа, кг';
+
+  @override
+  String get stepHelp => 'Покупатель добавляет к минимуму по столько кг.';
+
+  @override
+  String get description => 'Описание (необязательно)';
+
+  @override
+  String get numberWrong => 'Введите число, например 1 500.';
+
+  @override
+  String get minimumTooBig =>
+      'Минимальный заказ не может быть больше, чем есть в наличии.';
+
+  @override
+  String get onSaleAsk => 'Показывать на рынке?';
+
+  @override
+  String get sellNow => 'Да, продаётся';
+
+  @override
+  String get pauseNow => 'Нет, временно остановить';
+
+  @override
+  String stockChanged(String amount) {
+    return 'Пока вы вводили данные, количество изменилось. Сейчас в наличии $amount кг. Проверьте и сохраните ещё раз.';
+  }
+
+  @override
+  String get unsureProduce =>
+      'Связь прервалась, и мы не знаем, сохранён ли продукт. Нажмите ещё раз: второй раз он не добавится.';
+
+  @override
+  String get draftKept => 'Мы сохранили то, что вы вводили раньше.';
+
+  @override
+  String get startOver => 'Начать заново';
+
+  @override
+  String get produceAdded => 'Продукт добавлен.';
+
+  @override
+  String get tradeAsk => 'Что вы делаете в Hosil Bozor?';
+
+  @override
+  String get buying => 'Покупаю';
+
+  @override
+  String get buyingFor => 'Для магазинов, ресторанов и оптовиков';
+
+  @override
+  String get selling => 'Продаю';
+
+  @override
+  String get sellingFor => 'Для хозяйств, которые продают урожай оптом';
+
+  @override
+  String get accountSellSignIn =>
+      'Войдите, чтобы добавить хозяйство и продукты.';
 
   @override
   String regionName(String code) {

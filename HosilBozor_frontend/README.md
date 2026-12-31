@@ -1,6 +1,6 @@
 # Hosil Bozor mobile app
 
-Flutter, in Uzbek and Russian. So far it has the buyer's screens: market, sign-in, placing an order, order tracking and account. The farmer's screens, photos and notifications are next.
+Flutter, in Uzbek and Russian. Buyers can search the market, place orders and follow them. Farmers can add farms and produce, and answer and hand over orders. Photos and notifications are next.
 
 ## Run it in Chrome
 
@@ -14,6 +14,8 @@ flutter run -d chrome --web-port 5000
 ```
 
 Any nine digits work as a phone number. The sign-in code appears in the backend's log. Numbers that start with `+998 00` belong to nobody, so use those for trying things.
+
+To see the farmer's side, sign in as `+998 00 000 00 01`, who owns the sample farms, and choose "Sotaman" ("Продаю") in the account tab. A farm you add yourself needs staff to verify it first. See the staff actions in the backend's README.
 
 ## Run it on an Android phone
 

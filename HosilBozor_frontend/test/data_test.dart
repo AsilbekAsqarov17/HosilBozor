@@ -32,6 +32,8 @@ void main() {
       for (final wrong in ['', 'abc', '-5', '0', '1e400', 'NaN', '99999999999']) {
         expect(Amount.parse(wrong), isNull, reason: wrong);
       }
+      expect(Amount.parse('0', zero: true), Amount.of(0));
+      expect(Amount.parse('-1', zero: true), isNull);
     });
   });
 
@@ -55,6 +57,29 @@ void main() {
       expect(listing(200, 300, 250).canOrder, isFalse);
       expect(listing(200, 300, 250).nearestTo(Amount.of(200)), Amount.of(300));
     });
+  });
+
+  group('A change to produce', () {
+    final listing =
+        Listing.from(FakeBackend.listing('potato', 'Kartoshka', price: 5500, available: 900, minimum: 100, step: 50));
+    Produce typed({num price = 5500, num available = 900, String description = 'Toza va saralangan.'}) => Produce(
+        title: 'Kartoshka',
+        description: description,
+        pricePerKg: Amount.of(price),
+        available: Amount.of(available),
+        minimum: Amount.of(100),
+        step: Amount.of(50),
+        harvestDate: DateTime(2026, 9, 15));
+
+    test('holds nothing when nothing is different', () => expect(typed().changesTo(listing), isEmpty));
+
+    test('holds the version only when the stock is different', () {
+      expect(typed(price: 6000).changesTo(listing), {'pricePerKg': 6000});
+      expect(typed(available: 0).changesTo(listing), {'availableKg': 0, 'version': 0});
+    });
+
+    test('removes a description with an empty one',
+        () => expect(typed(description: '').changesTo(listing), {'description': ''}));
   });
 
   group('Session', () {

@@ -5,6 +5,7 @@ import 'l10n/app_text.dart';
 import 'screens/account_screen.dart';
 import 'screens/market_screen.dart';
 import 'screens/orders_screen.dart';
+import 'screens/produce_screen.dart';
 import 'theme.dart';
 import 'widgets/common.dart';
 
@@ -72,9 +73,9 @@ class _HomeState extends State<Home> {
     final text = context.text;
     _opened.add(state.tab);
     return PopScope(
-      canPop: state.tab == HomeTab.market,
+      canPop: state.tab == state.tabs.first,
       onPopInvokedWithResult: (popped, _) {
-        if (!popped) state.open(HomeTab.market);
+        if (!popped) state.open(state.tabs.first);
       },
       child: Scaffold(
         body: IndexedStack(index: state.tab.index, children: [
@@ -85,27 +86,34 @@ class _HomeState extends State<Home> {
               switch (tab) {
                 HomeTab.market => const MarketScreen(),
                 HomeTab.orders => const OrdersScreen(),
+                HomeTab.sales => const OrdersScreen(sold: true),
+                HomeTab.produce => const ProduceScreen(),
                 HomeTab.account => const AccountScreen(),
               },
         ]),
         bottomNavigationBar: DecoratedBox(
           decoration: const BoxDecoration(border: Border(top: BorderSide(color: Hosil.line))),
           child: NavigationBar(
-            selectedIndex: state.tab.index,
-            onDestinationSelected: (index) => state.open(HomeTab.values[index]),
+            selectedIndex: state.tabs.indexOf(state.tab),
+            onDestinationSelected: (index) => state.open(state.tabs[index]),
             destinations: [
-              NavigationDestination(
-                  icon: const Icon(Icons.storefront_outlined),
-                  selectedIcon: const Icon(Icons.storefront),
-                  label: text.tabMarket),
-              NavigationDestination(
-                  icon: const Icon(Icons.receipt_long_outlined),
-                  selectedIcon: const Icon(Icons.receipt_long),
-                  label: text.tabOrders),
-              NavigationDestination(
-                  icon: const Icon(Icons.person_outline),
-                  selectedIcon: const Icon(Icons.person),
-                  label: text.tabAccount),
+              for (final tab in state.tabs)
+                switch (tab) {
+                  HomeTab.market => NavigationDestination(
+                      icon: const Icon(Icons.storefront_outlined),
+                      selectedIcon: const Icon(Icons.storefront),
+                      label: text.tabMarket),
+                  HomeTab.orders || HomeTab.sales => NavigationDestination(
+                      icon: const Icon(Icons.receipt_long_outlined),
+                      selectedIcon: const Icon(Icons.receipt_long),
+                      label: text.tabOrders),
+                  HomeTab.produce => NavigationDestination(
+                      icon: const Icon(Icons.eco_outlined), selectedIcon: const Icon(Icons.eco), label: text.tabProduce),
+                  HomeTab.account => NavigationDestination(
+                      icon: const Icon(Icons.person_outline),
+                      selectedIcon: const Icon(Icons.person),
+                      label: text.tabAccount),
+                },
             ],
           ),
         ),

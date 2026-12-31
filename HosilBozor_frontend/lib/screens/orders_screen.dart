@@ -6,6 +6,7 @@ import '../l10n/app_text.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/paged_list.dart';
+import '../widgets/refresh_on_return.dart';
 import 'order_screen.dart';
 import 'sign_in_screen.dart';
 
@@ -20,64 +21,49 @@ String statusName(AppText text, OrderStatus status) => switch (status) {
       OrderStatus.expired => text.statusExpired,
     };
 
+/// Orders the person placed, or with [sold] the ones their farms got.
 class OrdersScreen extends StatefulWidget {
-  const OrdersScreen({super.key});
+  const OrdersScreen({super.key, this.sold = false});
+
+  final bool sold;
 
   @override
   State<OrdersScreen> createState() => _OrdersScreenState();
 }
 
-class _OrdersScreenState extends State<OrdersScreen> {
+class _OrdersScreenState extends State<OrdersScreen> with RefreshOnReturn {
   final _list = GlobalKey<PagedListState<Order>>();
-  late final AppLifecycleListener _phone;
-  bool _visible = true;
 
   @override
-  void initState() {
-    super.initState();
-    _phone = AppLifecycleListener(onResume: () => _list.currentState?.reload());
-  }
-
-  /// A farmer may have answered since the tab was last open.
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final visible = AppScope.of(context).tab == HomeTab.orders;
-    if (visible && !_visible) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _list.currentState?.reload());
-    }
-    _visible = visible;
-  }
+  HomeTab get tab => widget.sold ? HomeTab.sales : HomeTab.orders;
 
   @override
-  void dispose() {
-    _phone.dispose();
-    super.dispose();
-  }
+  void refresh() => _list.currentState?.reload();
 
   @override
   Widget build(BuildContext context) {
     final text = context.text;
     final state = AppScope.of(context);
-    final title = Padding(
-      padding: EdgeInsets.fromLTRB(20, 28 + MediaQuery.paddingOf(context).top, 20, 8),
-      child: Semantics(header: true, child: Text(text.ordersTitle, style: Hosil.title)),
-    );
+    final sold = widget.sold;
+    final title = ScreenTitle(sold ? text.salesTitle : text.ordersTitle);
     if (!state.signedIn) {
       return ListView(padding: EdgeInsets.zero, children: [
         title,
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Notice(text.ordersSignIn, action: text.signIn, onAction: () => SignInScreen.open(context)),
+          child: Notice(sold ? text.salesSignIn : text.ordersSignIn,
+              action: text.signIn, onAction: () => SignInScreen.open(context)),
         ),
       ]);
     }
     return PagedList<Order>(
       key: _list,
-      load: (page) => state.api.orders(page: page),
+      load: (page) => state.api.orders(sold: sold, page: page),
       idOf: (order) => order.id,
-      row: (order) => _OrderRow(order, onReturn: () => _list.currentState?.reload()),
-      empty: Notice(text.ordersEmpty, action: text.browseMarket, onAction: () => state.open(HomeTab.market)),
+      row: (order) => _OrderRow(order, onReturn: refresh),
+      empty: sold
+          ? Notice(text.salesEmpty, action: text.seeProduce, onAction: () => state.open(HomeTab.produce))
+          : Notice(text.ordersEmpty, action: text.browseMarket, onAction: () => state.open(HomeTab.market)),
       top: [title],
     );
   }
@@ -102,34 +88,16 @@ class _OrderRow extends StatelessWidget {
         decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Hosil.line))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 6, children: [
           Text('${order.productName}, ${text.kg(order.quantity.text)}', style: Hosil.itemTitle),
+          if (order.sold) Text(order.businessName),
           Text('${text.sum(order.total.text)}, ${context.day(order.createdAt)}', style: Hosil.small),
-          _StatusLabel(order.status),
+          StatusLabel(statusName(text, order.status), switch (order.status) {
+            OrderStatus.waiting => Tone.waiting,
+            OrderStatus.declined || OrderStatus.cancelled || OrderStatus.expired => Tone.bad,
+            _ => Tone.good,
+          }),
+          if (order.canAnswer) Text(text.answerBy(context.dayAndTime(order.answerBy)), style: Hosil.small),
         ]),
       ),
-    );
-  }
-}
-
-class _StatusLabel extends StatelessWidget {
-  const _StatusLabel(this.status);
-
-  final OrderStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    final (background, color) = switch (status) {
-      OrderStatus.waiting => (const Color(0xFFFDECCF), const Color(0xFF744300)),
-      OrderStatus.declined ||
-      OrderStatus.cancelled ||
-      OrderStatus.expired =>
-        (const Color(0xFFFBE3DC), const Color(0xFF8F2A17)),
-      _ => (Hosil.selectedWash, Hosil.ink),
-    };
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(8)),
-      child: Text(statusName(context.text, status),
-          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: color)),
     );
   }
 }

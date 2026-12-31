@@ -4,7 +4,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/api.dart';
 import '../data/models.dart';
-import '../l10n/app_text.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'orders_screen.dart';
@@ -28,7 +27,7 @@ class _OrderScreenState extends State<OrderScreen> {
   void initState() {
     super.initState();
     _phone = AppLifecycleListener(onResume: _reload);
-    // Orders in the list come without the farmer's phone number.
+    // Orders in the list come without the other side's phone number.
     if (_order.contactPhone == null) _reload();
   }
 
@@ -52,7 +51,7 @@ class _OrderScreenState extends State<OrderScreen> {
     } on ApiProblem catch (problem) {
       if (!mounted) return;
       setState(() => _problem = problemText(context.text, problem));
-      // The farmer changed the order first, so show where it stands now.
+      // The other side changed the order first, so show where it stands now.
       if (problem.code == 'order_step_not_allowed' || problem.code == 'order_expired') {
         try {
           final order = await context.api.order(_order.id);
@@ -83,8 +82,24 @@ class _OrderScreenState extends State<OrderScreen> {
   }
 
   Future<void> _cancel() async {
-    final reason = await showDialog<String>(context: context, builder: (_) => const _CancelDialog());
+    final text = context.text;
+    final reason = await showDialog<String>(
+        context: context,
+        builder: (_) => _ReasonDialog(
+            title: _order.sold ? text.cancelReasonSeller : text.cancelReason,
+            action: text.cancelOrder,
+            goBack: text.keepOrder,
+            needed: true));
     if (reason != null && mounted) await _update(() => context.api.cancelOrder(_order.id, reason));
+  }
+
+  Future<void> _decline() async {
+    final text = context.text;
+    final reason = await showDialog<String>(
+        context: context,
+        builder: (_) => _ReasonDialog(
+            title: text.declineReason, action: text.declineOrder, goBack: text.cancel, needed: false));
+    if (reason != null && mounted) await _update(() => context.api.declineOrder(_order.id, reason));
   }
 
   Future<void> _call(String phone) async {
@@ -111,7 +126,8 @@ class _OrderScreenState extends State<OrderScreen> {
           Semantics(
               header: true,
               liveRegion: true,
-              child: Text(statusName(text, order.status), style: Hosil.title.copyWith(fontSize: 25))),
+              child: Text(order.canAnswer ? text.newOrder : statusName(text, order.status),
+                  style: Hosil.title.copyWith(fontSize: 25))),
           const SizedBox(height: 6),
           Text(_help(context, order)),
           if (order.ended && order.endReason != null) ...[
@@ -122,15 +138,39 @@ class _OrderScreenState extends State<OrderScreen> {
           if (!order.ended) ...[_Steps(order), const SizedBox(height: 22)],
           Details(title: '${order.productName}, ${text.kg(order.quantity.text)}', rows: [
             (text.farm, order.farmName),
-            if (order.contactName != null) (text.farmerName, order.contactName!),
+            if (!order.sold && order.contactName != null) (text.farmerName, order.contactName!),
             (text.buyer, order.businessName),
-            (text.handover, pickup ? text.pickup : text.farmerDelivers),
+            if (order.sold && order.contactName != null) (text.buyerContact, order.contactName!),
+            (
+              text.handover,
+              switch (order.method) {
+                DeliveryMethod.pickup => order.sold ? text.buyerCollects : text.pickup,
+                DeliveryMethod.farmerDelivery => order.sold ? text.youDeliver : text.farmerDelivers,
+              }
+            ),
             if (place != null) (text.place, place),
             (text.price, '${order.pricePerKg.text} ${text.perKg}'),
             (text.total, text.sum(order.total.text)),
           ]),
           const SizedBox(height: 22),
           ProblemText(_problem),
+          if (order.canAnswer) ...[
+            MainButton(text.acceptOrder, busy: _busy, onPressed: () => _update(() => context.api.acceptOrder(order.id))),
+            const SizedBox(height: 10),
+            OutlinedButton(
+              onPressed: _busy ? null : _decline,
+              style: OutlinedButton.styleFrom(foregroundColor: Hosil.red),
+              child: Text(text.declineOrder),
+            ),
+            const SizedBox(height: 10),
+          ],
+          if (order.canHandOver) ...[
+            MainButton(pickup ? text.markReady : text.markOnTheWay,
+                busy: _busy,
+                onPressed: () => _update(
+                    () => pickup ? context.api.readyOrder(order.id) : context.api.dispatchOrder(order.id))),
+            const SizedBox(height: 10),
+          ],
           if (order.canReceive) ...[
             MainButton(text.received, busy: _busy, onPressed: _receive),
             const SizedBox(height: 10),
@@ -139,7 +179,7 @@ class _OrderScreenState extends State<OrderScreen> {
             OutlinedButton.icon(
                 onPressed: () => _call(order.contactPhone!),
                 icon: const Icon(Icons.phone_outlined),
-                label: Text(text.callFarmer)),
+                label: Text(order.sold ? text.callBuyer : text.callFarmer)),
             const SizedBox(height: 10),
           ],
           if (order.canCancel)
@@ -155,6 +195,18 @@ class _OrderScreenState extends State<OrderScreen> {
 
   static String _help(BuildContext context, Order order) {
     final text = context.text;
+    if (order.sold) {
+      return switch (order.status) {
+        OrderStatus.waiting => text.sellerWaiting(context.dayAndTime(order.answerBy)),
+        OrderStatus.accepted => text.sellerAccepted,
+        OrderStatus.readyForPickup => text.sellerReady,
+        OrderStatus.onTheWay => text.sellerOnTheWay,
+        OrderStatus.received => text.sellerReceived,
+        OrderStatus.declined => text.sellerDeclined,
+        OrderStatus.cancelled => text.helpCancelled,
+        OrderStatus.expired => text.sellerExpired,
+      };
+    }
     return switch (order.status) {
       OrderStatus.waiting => text.helpWaiting(context.dayAndTime(order.answerBy)),
       OrderStatus.accepted => text.helpAccepted,
@@ -211,14 +263,22 @@ class _Steps extends StatelessWidget {
   }
 }
 
-class _CancelDialog extends StatefulWidget {
-  const _CancelDialog();
+/// Asks why, before cancelling or declining. The other side reads the answer.
+class _ReasonDialog extends StatefulWidget {
+  const _ReasonDialog({required this.title, required this.action, required this.goBack, required this.needed});
+
+  final String title;
+  final String action;
+  final String goBack;
+
+  /// False if the reason can be left empty.
+  final bool needed;
 
   @override
-  State<_CancelDialog> createState() => _CancelDialogState();
+  State<_ReasonDialog> createState() => _ReasonDialogState();
 }
 
-class _CancelDialogState extends State<_CancelDialog> {
+class _ReasonDialogState extends State<_ReasonDialog> {
   final _reason = TextEditingController();
   bool _missing = false;
 
@@ -230,7 +290,7 @@ class _CancelDialogState extends State<_CancelDialog> {
 
   void _finish() {
     final reason = _reason.text.trim();
-    if (reason.isEmpty) {
+    if (reason.isEmpty && widget.needed) {
       setState(() => _missing = true);
     } else {
       Navigator.of(context).pop(reason);
@@ -239,23 +299,24 @@ class _CancelDialogState extends State<_CancelDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final AppText text = context.text;
+    final text = context.text;
     return AlertDialog(
-      title: Text(text.cancelReason, style: Hosil.itemTitle),
+      title: Text(widget.title, style: Hosil.itemTitle),
       content: TextField(
         controller: _reason,
         autofocus: true,
         maxLength: 300,
         minLines: 2,
         maxLines: 4,
-        decoration: InputDecoration(errorText: _missing ? text.fillIn : null),
+        decoration: InputDecoration(
+            helperText: widget.needed ? null : text.optional, errorText: _missing ? text.fillIn : null),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(text.keepOrder)),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(widget.goBack)),
         TextButton(
             onPressed: _finish,
             style: TextButton.styleFrom(foregroundColor: Hosil.red),
-            child: Text(text.cancelOrder)),
+            child: Text(widget.action)),
       ],
     );
   }

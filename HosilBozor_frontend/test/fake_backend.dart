@@ -35,6 +35,7 @@ class FakeBackend {
     listing('tomato', 'Issiqxona pomidori', price: 18000, available: 3000, minimum: 100, step: 50),
   ];
   final businesses = <Json>[];
+  final farms = <Json>[];
 
   /// Orders by the key the app sent.
   final orders = <String, Json>{};
@@ -53,7 +54,11 @@ class FakeBackend {
   void Function(http.Request request)? after;
 
   static Json listing(String category, String title,
-          {required num price, required num available, required num minimum, required num step}) =>
+          {required num price,
+          required num available,
+          required num minimum,
+          required num step,
+          String farm = 'farm'}) =>
       {
         'id': 'listing-$category',
         'title': title,
@@ -70,7 +75,7 @@ class FakeBackend {
         'hiddenReason': null,
         'createdAt': '2026-12-30T08:00:00Z',
         'version': 0,
-        'farm': {'id': 'farm', 'name': 'Zarafshon', 'region': 'SAMARKAND', 'district': 'Urgut'},
+        'farm': {'id': farm, 'name': 'Zarafshon', 'region': 'SAMARKAND', 'district': 'Urgut'},
       };
 
   static http.Response json(Object? body, [int status = 200]) =>
@@ -98,8 +103,29 @@ class FakeBackend {
   void addBusiness() => businesses.add(
       {'id': 'business-0', 'name': 'Registon oshxonasi', 'type': 'RESTAURANT', 'region': 'SAMARKAND', 'address': 'Registon 1'});
 
-  Json addOrder({String state = 'PLACED', String delivery = 'PENDING', String method = 'PICKUP', String? reason}) =>
+  /// The farm of the person who uses the app.
+  Json addFarm({String status = 'VERIFIED', String? reason}) {
+    farms.add({
+      'id': 'my-farm-${farms.length}',
+      'name': 'Oqtepa ${farms.length}',
+      'region': 'SAMARKAND',
+      'district': 'Urgut',
+      'pickupPoint': 'Bog‘ ko‘chasi 5',
+      'status': status,
+      'rejectionReason': reason,
+    });
+    return farms.last;
+  }
+
+  Json addProduce() {
+    listings.add(listing('tomato', 'Pushti pomidor',
+        price: 9000, available: 2000, minimum: 100, step: 50, farm: farms.last['id']));
+    return listings.last..['id'] = 'mine';
+  }
+
+  Json addOrder({bool sold = false, String state = 'PLACED', String delivery = 'PENDING', String method = 'PICKUP', String? reason}) =>
       orders['key-${orders.length}'] = _order('order-${orders.length}', 500, method, null)
+        ..['side'] = sold ? 'FARM' : 'BUYER'
         ..['state'] = state
         ..['delivery']['state'] = delivery
         ..['history'] = [
@@ -145,7 +171,9 @@ class FakeBackend {
     final body = request.body.isEmpty ? const <String, dynamic>{} : jsonDecode(request.body) as Json;
     final token = request.headers['Authorization'];
     if (token != null && token != 'Bearer $access') return problem(401, 'unauthorized');
-    final open = path.startsWith('/auth/') || path == '/categories' || path.startsWith('/listings');
+    final open = path.startsWith('/auth/') ||
+        path == '/categories' ||
+        (request.method == 'GET' && path.startsWith('/listings'));
     if (!open && token == null) return problem(401, 'unauthorized');
 
     final parts = path.split('/').skip(1).toList();
@@ -193,6 +221,39 @@ class FakeBackend {
         return json(businesses.last, 201);
       case ('PATCH', ['businesses', final id]):
         return json(businesses.firstWhere((business) => business['id'] == id)..addAll(body));
+      case ('GET', ['me', 'farms']):
+        return json(farms);
+      case ('POST', ['farms']):
+        return json(addFarm(status: 'PENDING')..addAll(body), 201);
+      case ('PATCH', ['farms', final id]):
+        final farm = farms.firstWhere((farm) => farm['id'] == id)..addAll(body);
+        if (farm['status'] == 'REJECTED') farm.addAll({'status': 'PENDING', 'rejectionReason': null});
+        return json(farm);
+      case ('GET', ['farms', final id, 'listings']):
+        return json([
+          for (final listing in listings)
+            if (listing['farm']['id'] == id) listing,
+        ]);
+      case ('POST', ['listings']):
+        listings.add(listing(body['categoryId'], body['title'],
+            price: body['pricePerKg'],
+            available: body['availableKg'],
+            minimum: body['minimumKg'],
+            step: body['stepKg'],
+            farm: body['farmId'])
+          ..addAll({
+            'id': 'listing-${listings.length}',
+            'description': body['description'] == '' ? null : body['description'],
+            'harvestDate': body['harvestDate'],
+          }));
+        return json(listings.last, 201);
+      case ('PATCH', ['listings', final id]):
+        final listing = listings.firstWhere((listing) => listing['id'] == id);
+        if (body['availableKg'] != null && body['version'] != listing['version']) return problem(409, 'conflict');
+        if (body['paused'] != null) listing['status'] = body['paused'] ? 'PAUSED' : 'ACTIVE';
+        return json(listing
+          ..addAll({...body}..remove('paused'))
+          ..['version'] = (listing['version'] as int) + 1);
       case ('POST', ['orders']):
         final key = request.headers['Idempotency-Key']!;
         return json(
@@ -201,10 +262,24 @@ class FakeBackend {
             201);
       case ('GET', ['orders']):
         return json(_page([
-          for (final order in orders.values) {...order, 'contact': null, 'history': null},
+          for (final order in orders.values)
+            if (order['side'] == request.url.queryParameters['as']) {...order, 'contact': null, 'history': null},
         ], request.url.queryParameters));
       case ('GET', ['orders', final id]):
         return json(_find(id));
+      case ('POST', ['orders', final id, 'accept']):
+        return json(_find(id)..['state'] = 'ACCEPTED');
+      case ('POST', ['orders', final id, 'ready']):
+        return json(_find(id)..['delivery']['state'] = 'READY_FOR_PICKUP');
+      case ('POST', ['orders', final id, 'dispatch']):
+        return json(_find(id)..['delivery']['state'] = 'ON_THE_WAY');
+      case ('POST', ['orders', final id, 'decline']):
+        return json(_find(id)
+          ..['state'] = 'DECLINED'
+          ..['contact'] = null
+          ..['history'] = [
+            {'change': 'DECLINED', 'side': 'FARM', 'reason': body['reason'], 'at': '2026-12-30T10:00:00Z'},
+          ]);
       case ('POST', ['orders', final id, 'cancel']):
         return json(_find(id)
           ..['state'] = 'CANCELLED'

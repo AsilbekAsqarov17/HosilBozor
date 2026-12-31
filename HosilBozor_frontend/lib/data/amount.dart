@@ -12,10 +12,12 @@ extension type const Amount(int hundredths) {
 
   num toJson() => hundredths % 100 == 0 ? hundredths ~/ 100 : hundredths / 100;
 
-  /// Reads what a person typed, such as `1 500` or `0,5`. Null if it is not a positive number.
-  static Amount? parse(String text) {
+  /// Reads what a person typed, such as `1 500` or `0,5`. Null if it is not a positive number, or [zero] if allowed.
+  static Amount? parse(String text, {bool zero = false}) {
     final value = num.tryParse(text.replaceAll(RegExp(r'\s'), '').replaceAll(',', '.'));
-    return value == null || !value.isFinite || value <= 0 || value > 9999999999 ? null : Amount.of(value);
+    if (value == null || !value.isFinite || value < 0 || value > 9999999999) return null;
+    final amount = Amount.of(value);
+    return amount.hundredths == 0 && !zero ? null : amount;
   }
 
   /// `5 500` or `0,5`, with spaces that never break across lines.

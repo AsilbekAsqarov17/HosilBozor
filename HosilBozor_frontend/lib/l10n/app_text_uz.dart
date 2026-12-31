@@ -381,7 +381,7 @@ class AppTextUz extends AppText {
   String get yourName => 'Ismingiz';
 
   @override
-  String get nameHint => 'Fermer sizni shu ism bilan ko‘radi';
+  String get nameHint => 'Boshqalar sizni shu ism bilan ko‘radi';
 
   @override
   String get nameMissing => 'Ism qo‘shish';
@@ -411,6 +411,235 @@ class AppTextUz extends AppText {
   @override
   String get unknownProblem =>
       'Xatolik yuz berdi. Keyinroq qayta urinib ko‘ring.';
+
+  @override
+  String get tabProduce => 'Mahsulotlarim';
+
+  @override
+  String get salesTitle => 'Kelgan buyurtmalar';
+
+  @override
+  String get salesSignIn =>
+      'Xo‘jaligingizga kelgan buyurtmalarni ko‘rish uchun kiring.';
+
+  @override
+  String get salesEmpty =>
+      'Hali buyurtma yo‘q. Xaridorlar sizni mahsulotlaringiz orqali topadi.';
+
+  @override
+  String get seeProduce => 'Mahsulotlarimni ko‘rish';
+
+  @override
+  String answerBy(String time) {
+    return 'Javob muddati: $time';
+  }
+
+  @override
+  String get newOrder => 'Yangi buyurtma';
+
+  @override
+  String sellerWaiting(String time) {
+    return 'Shu miqdorni bera olsangiz, qabul qiling. Javob muddati: $time.';
+  }
+
+  @override
+  String get sellerAccepted => 'Mahsulotni topshirishga tayyorlang.';
+
+  @override
+  String get sellerReady =>
+      'Xaridor kelib olib ketishi mumkin. U olganini tasdiqlagach, buyurtma yopiladi.';
+
+  @override
+  String get sellerOnTheWay =>
+      'Mahsulot xaridorga yo‘lda. U olganini tasdiqlagach, buyurtma yopiladi.';
+
+  @override
+  String get sellerReceived => 'Xaridor mahsulotni oldi.';
+
+  @override
+  String get sellerDeclined =>
+      'Siz buyurtmani rad etdingiz. Mahsulot bozorga qaytdi.';
+
+  @override
+  String get sellerExpired =>
+      'Buyurtmaga vaqtida javob berilmadi. Mahsulot bozorga qaytdi.';
+
+  @override
+  String get buyerCollects => 'Xaridor olib ketadi';
+
+  @override
+  String get youDeliver => 'O‘zingiz yetkazasiz';
+
+  @override
+  String get buyerContact => 'Aloqa uchun';
+
+  @override
+  String get acceptOrder => 'Qabul qilish';
+
+  @override
+  String get declineOrder => 'Rad etish';
+
+  @override
+  String get declineReason => 'Nega rad etyapsiz? Xaridor buni ko‘radi.';
+
+  @override
+  String get optional => 'Yozish shart emas.';
+
+  @override
+  String get markReady => 'Tayyor deb belgilash';
+
+  @override
+  String get markOnTheWay => 'Yo‘lga chiqdi deb belgilash';
+
+  @override
+  String get callBuyer => 'Xaridorga qo‘ng‘iroq qilish';
+
+  @override
+  String get cancelReasonSeller =>
+      'Nega bekor qilyapsiz? Xaridor buni ko‘radi.';
+
+  @override
+  String get produceSignIn => 'Mahsulot sotish uchun kiring.';
+
+  @override
+  String get needFarm =>
+      'Mahsulot sotish uchun avval xo‘jaligingizni qo‘shing.';
+
+  @override
+  String get addFarm => 'Xo‘jalik qo‘shish';
+
+  @override
+  String get editFarm => 'Xo‘jalikni o‘zgartirish';
+
+  @override
+  String get farms => 'Xo‘jaliklarim';
+
+  @override
+  String get farmName => 'Xo‘jalik nomi';
+
+  @override
+  String get district => 'Tuman';
+
+  @override
+  String get pickupPoint => 'Olib ketish joyi';
+
+  @override
+  String get pickupPointHint => 'Qishloq, ko‘cha yoki mo‘ljal';
+
+  @override
+  String get farmPending => 'Tekshirilmoqda';
+
+  @override
+  String get farmVerified => 'Tasdiqlangan';
+
+  @override
+  String get farmRejected => 'Tasdiqlanmadi';
+
+  @override
+  String get farmPendingHelp =>
+      'Xodimlarimiz xo‘jalikni tekshirmoqda. Tasdiqlangach, mahsulotlaringiz bozorda ko‘rinadi.';
+
+  @override
+  String get farmRejectedHelp =>
+      'Xo‘jalik tasdiqlanmadi. Ma’lumotlarni tuzatib saqlang, biz qayta tekshiramiz.';
+
+  @override
+  String get noProduce => 'Bu xo‘jalikda hali mahsulot yo‘q.';
+
+  @override
+  String get addProduce => 'Mahsulot qo‘shish';
+
+  @override
+  String get editProduce => 'Mahsulotni o‘zgartirish';
+
+  @override
+  String get listingOnSale => 'Sotuvda';
+
+  @override
+  String get listingPaused => 'To‘xtatilgan';
+
+  @override
+  String get listingHidden => 'Xodimlar yashirgan';
+
+  @override
+  String get listingSoldOut => 'Qolmagan';
+
+  @override
+  String get listingNotYet => 'Hali bozorda emas';
+
+  @override
+  String get produceName => 'Nomi';
+
+  @override
+  String get priceField => '1 kg narxi, so‘m';
+
+  @override
+  String get availableField => 'Mavjud, kg';
+
+  @override
+  String get minimumField => 'Eng kam buyurtma, kg';
+
+  @override
+  String get stepField => 'Qo‘shish qadami, kg';
+
+  @override
+  String get stepHelp => 'Xaridor eng kam miqdorga shuncha kg dan qo‘shadi.';
+
+  @override
+  String get description => 'Tavsif (shart emas)';
+
+  @override
+  String get numberWrong => 'Son bilan yozing, masalan 1 500.';
+
+  @override
+  String get minimumTooBig =>
+      'Eng kam buyurtma mavjud miqdordan ko‘p bo‘lmasin.';
+
+  @override
+  String get onSaleAsk => 'Bozorda ko‘rinsinmi?';
+
+  @override
+  String get sellNow => 'Ha, sotuvda';
+
+  @override
+  String get pauseNow => 'Yo‘q, vaqtincha to‘xtatish';
+
+  @override
+  String stockChanged(String amount) {
+    return 'Siz yozayotganda miqdor o‘zgardi. Hozir $amount kg bor. Tekshirib, qayta saqlang.';
+  }
+
+  @override
+  String get unsureProduce =>
+      'Internet uzildi, mahsulot saqlanganini bilmaymiz. Qayta bosing: ikkinchi marta qo‘shilmaydi.';
+
+  @override
+  String get draftKept => 'Avval yozganlaringiz saqlab qolindi.';
+
+  @override
+  String get startOver => 'Boshidan boshlash';
+
+  @override
+  String get produceAdded => 'Mahsulot qo‘shildi.';
+
+  @override
+  String get tradeAsk => 'Hosil Bozorda nima qilasiz?';
+
+  @override
+  String get buying => 'Sotib olaman';
+
+  @override
+  String get buyingFor => 'Do‘kon, restoran va ulgurji savdogarlar uchun';
+
+  @override
+  String get selling => 'Sotaman';
+
+  @override
+  String get sellingFor => 'Hosilini ulgurji sotadigan xo‘jaliklar uchun';
+
+  @override
+  String get accountSellSignIn =>
+      'Xo‘jaligingiz va mahsulotlaringizni qo‘shish uchun kiring.';
 
   @override
   String regionName(String code) {
