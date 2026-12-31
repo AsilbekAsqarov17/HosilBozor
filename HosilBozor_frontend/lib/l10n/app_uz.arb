@@ -1,0 +1,202 @@
+{
+  "@@locale": "uz",
+  "tabMarket": "Bozor",
+  "tabOrders": "Buyurtmalar",
+  "tabAccount": "Hisob",
+  "marketSlogan": "Ulgurji xarid",
+  "marketTitle": "To‘g‘ridan-to‘g‘ri fermerdan oling",
+  "searchHint": "Mahsulot, xo‘jalik yoki tuman",
+  "clearSearch": "Qidiruvni tozalash",
+  "filterProduct": "Mahsulot",
+  "filterRegion": "Hudud",
+  "filterPrice": "Narx va tartib",
+  "allProducts": "Barcha mahsulotlar",
+  "allRegions": "Barcha hududlar",
+  "priceFrom": "Eng past narx, so‘m",
+  "priceTo": "Eng yuqori narx, so‘m",
+  "sortNewest": "Avval yangilari",
+  "sortCheapest": "Avval arzonlari",
+  "sortExpensive": "Avval qimmatlari",
+  "showResults": "Ko‘rsatish",
+  "clearFilters": "Filtrlarni tozalash",
+  "nothingFound": "Hech narsa topilmadi. Boshqa mahsulot yoki hududni tanlang.",
+  "marketEmpty": "Hozircha bozorda mahsulot yo‘q. Keyinroq qayta kiring.",
+  "perKg": "so‘m / kg",
+  "sum": "{amount} so‘m",
+  "@sum": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kg": "{amount} kg",
+  "@kg": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fromKg": "{amount} kg dan",
+  "@fromKg": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "back": "Orqaga",
+  "available": "Mavjud",
+  "minimumOrder": "Eng kam buyurtma",
+  "harvest": "Hosil yig‘ilgan sana",
+  "farm": "Xo‘jalik",
+  "howMuch": "Qancha kerak?",
+  "less": "Kamaytirish",
+  "more": "Ko‘paytirish",
+  "typeQuantity": "Miqdorni yozish",
+  "quantityStep": "Eng kam {minimum} kg, keyin {step} kg dan qo‘shiladi.",
+  "@quantityStep": {
+    "placeholders": {
+      "minimum": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityWrong": "Miqdorni son bilan yozing.",
+  "done": "Tayyor",
+  "howGet": "Qanday olasiz?",
+  "pickup": "O‘zim olib ketaman",
+  "farmerDelivers": "Fermer yetkazadi",
+  "payOnHandover": "To‘lovni mahsulotni olganda fermerga berasiz",
+  "total": "Jami",
+  "continueOrder": "Davom etish",
+  "soldOut": "Bu mahsulot hozir sotuvda yo‘q.",
+  "backToMarket": "Bozorga qaytish",
+  "checkTitle": "Buyurtmani tekshiring",
+  "whoBuys": "Kim sotib oladi?",
+  "needBusiness": "Buyurtma berish uchun do‘kon, restoran yoki boshqa biznesingizni qo‘shing.",
+  "addBusiness": "Biznes qo‘shish",
+  "editBusiness": "Biznesni o‘zgartirish",
+  "businessName": "Biznes nomi",
+  "businessType": "Turi",
+  "typeShop": "Do‘kon",
+  "typeRestaurant": "Restoran yoki oshxona",
+  "typeWholesaler": "Ulgurji savdogar",
+  "typeOther": "Boshqa",
+  "region": "Hudud",
+  "address": "Manzil",
+  "addressHint": "Tuman, ko‘cha va uy",
+  "deliverTo": "Qayerga yetkazilsin?",
+  "save": "Saqlash",
+  "fillIn": "To‘ldirilishi shart.",
+  "placeOrder": "Buyurtma berish",
+  "unsureOrder": "Internet uzildi, buyurtma yetib borganini bilmaymiz. Qayta bosing: ikkinchi buyurtma yaratilmaydi.",
+  "signInTitle": "Telefon raqamingiz",
+  "signInText": "Kirish kodi shu raqamning Telegramiga keladi.",
+  "phone": "Telefon raqami",
+  "phoneWrong": "Raqamning 9 ta raqamini to‘liq kiriting.",
+  "sendCode": "Kod olish",
+  "codeTitle": "Kodni kiriting",
+  "codeText": "{phone} raqamining Telegramiga 6 xonali kod yubordik.",
+  "@codeText": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "code": "Kod",
+  "codeWrong": "6 ta raqamni kiriting.",
+  "resendIn": "Yangi kodni {seconds} soniyadan keyin olish mumkin",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "resend": "Yangi kod olish",
+  "changePhone": "Raqamni o‘zgartirish",
+  "signIn": "Kirish",
+  "ordersTitle": "Buyurtmalarim",
+  "ordersSignIn": "Buyurtmalaringizni ko‘rish uchun kiring.",
+  "ordersEmpty": "Siz hali hech narsa buyurtma qilmagansiz.",
+  "browseMarket": "Bozorni ko‘rish",
+  "statusWaiting": "Fermer javobi kutilmoqda",
+  "statusAccepted": "Qabul qilindi",
+  "statusReady": "Olib ketishga tayyor",
+  "statusOnTheWay": "Yo‘lda",
+  "statusReceived": "Topshirildi",
+  "statusDeclined": "Rad etildi",
+  "statusCancelled": "Bekor qilindi",
+  "statusExpired": "Muddati tugadi",
+  "helpWaiting": "Fermer buyurtmani qabul qiladi yoki rad etadi. Javob muddati: {time}.",
+  "@helpWaiting": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "helpAccepted": "Fermer mahsulotni tayyorlamoqda.",
+  "helpReady": "Mahsulotni xo‘jalikdan olib ketishingiz mumkin.",
+  "helpOnTheWay": "Fermer mahsulotni sizga olib kelmoqda.",
+  "helpReceived": "Mahsulotni oldingiz.",
+  "helpDeclined": "Fermer buyurtmani qabul qilmadi. Siz hech narsa to‘lamadingiz.",
+  "helpCancelled": "Buyurtma bekor qilingan. Mahsulot bozorga qaytdi.",
+  "helpExpired": "Fermer vaqtida javob bermadi. Siz hech narsa to‘lamadingiz.",
+  "reasonGiven": "Sabab: {reason}",
+  "@reasonGiven": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "price": "Narxi",
+  "farmerName": "Fermer",
+  "buyer": "Xaridor",
+  "handover": "Topshirish",
+  "place": "Joyi",
+  "callFarmer": "Fermerga qo‘ng‘iroq qilish",
+  "callFailed": "Qo‘ng‘iroq ochilmadi. Raqam: {phone}",
+  "@callFailed": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "received": "Mahsulotni oldim",
+  "receivedAsk": "Mahsulotni oldingizmi?",
+  "receivedText": "Tasdiqlaganingizdan keyin buyurtma yopiladi.",
+  "notYet": "Hali yo‘q",
+  "cancelOrder": "Buyurtmani bekor qilish",
+  "cancelReason": "Nega bekor qilyapsiz? Fermer buni ko‘radi.",
+  "keepOrder": "Bekor qilmaslik",
+  "accountTitle": "Hosil hisobingiz",
+  "accountSignIn": "Buyurtma berish va biznesingizni qo‘shish uchun kiring.",
+  "yourName": "Ismingiz",
+  "nameHint": "Fermer sizni shu ism bilan ko‘radi",
+  "nameMissing": "Ism qo‘shish",
+  "language": "Til",
+  "businesses": "Bizneslarim",
+  "signOut": "Hisobdan chiqish",
+  "signOutAsk": "Hisobdan chiqasizmi?",
+  "cancel": "Orqaga",
+  "tryAgain": "Qayta urinish",
+  "noConnection": "Internetga ulanib bo‘lmadi. Aloqani tekshirib, qayta urinib ko‘ring.",
+  "unknownProblem": "Xatolik yuz berdi. Keyinroq qayta urinib ko‘ring.",
+  "regionName": "{code, select, ANDIJAN{Andijon} BUKHARA{Buxoro} FERGANA{Farg‘ona} JIZZAKH{Jizzax} KARAKALPAKSTAN{Qoraqalpog‘iston} KASHKADARYA{Qashqadaryo} KHOREZM{Xorazm} NAMANGAN{Namangan} NAVOI{Navoiy} SAMARKAND{Samarqand} SIRDARYA{Sirdaryo} SURKHANDARYA{Surxondaryo} TASHKENT_CITY{Toshkent shahri} TASHKENT_REGION{Toshkent viloyati} other{}}",
+  "@regionName": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -15,6 +15,14 @@ On Mac or Linux, use `./mvnw` in place of `.\mvnw.cmd`. Then open http://localho
 
 No message is sent from your computer. The sign-in code appears in the backend's log. To try real Telegram codes, set `HOSIL_TELEGRAM_TOKEN` before starting. Codes to your own Telegram number are free.
 
+To fill the market with made-up farms and produce, run this once while the backend is running:
+
+```
+docker compose exec postgres psql -U hosil -d hosil_bozor -f /sample-data.sql
+```
+
+The sample farms belong to `+998000000001`. Sign in with that number to accept their orders. With the `local` profile, the app can also run in a browser on this computer.
+
 To try staff actions, sign in once, change your role, then sign in again:
 
 ```

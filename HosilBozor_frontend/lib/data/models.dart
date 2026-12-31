@@ -1,0 +1,267 @@
+import 'amount.dart';
+
+typedef Json = Map<String, dynamic>;
+
+enum Region {
+  andijan('ANDIJAN'),
+  bukhara('BUKHARA'),
+  fergana('FERGANA'),
+  jizzakh('JIZZAKH'),
+  karakalpakstan('KARAKALPAKSTAN'),
+  kashkadarya('KASHKADARYA'),
+  khorezm('KHOREZM'),
+  namangan('NAMANGAN'),
+  navoi('NAVOI'),
+  samarkand('SAMARKAND'),
+  sirdarya('SIRDARYA'),
+  surkhandarya('SURKHANDARYA'),
+  tashkentCity('TASHKENT_CITY'),
+  tashkentRegion('TASHKENT_REGION');
+
+  const Region(this.code);
+
+  final String code;
+
+  static Region of(String code) => values.firstWhere((region) => region.code == code);
+}
+
+class Category {
+  Category.from(Json json)
+      : id = json['id'],
+        parentId = json['parentId'],
+        nameUz = json['nameUz'],
+        nameRu = json['nameRu'];
+
+  final String id;
+  final String? parentId;
+  final String nameUz;
+  final String nameRu;
+
+  String name(String language) => language == 'ru' ? nameRu : nameUz;
+}
+
+class Listing {
+  Listing.from(Json json)
+      : id = json['id'],
+        title = json['title'],
+        description = json['description'],
+        categoryId = json['categoryId'],
+        pricePerKg = Amount.of(json['pricePerKg']),
+        available = Amount.of(json['availableKg']),
+        minimum = Amount.of(json['minimumKg']),
+        step = Amount.of(json['stepKg']),
+        harvestDate = DateTime.parse(json['harvestDate']),
+        farmName = json['farm']['name'],
+        region = Region.of(json['farm']['region']),
+        district = json['farm']['district'];
+
+  final String id;
+  final String title;
+  final String? description;
+  final String categoryId;
+  final Amount pricePerKg;
+  final Amount available;
+  final Amount minimum;
+  final Amount step;
+  final DateTime harvestDate;
+  final String farmName;
+  final Region region;
+  final String district;
+
+  bool get canOrder => !(available < minimum);
+
+  /// The backend accepts the minimum plus whole steps, up to what is available.
+  Amount get maximum => canOrder ? _stepsAbove((available - minimum).hundredths ~/ step.hundredths) : minimum;
+
+  Amount nearestTo(Amount wanted) {
+    if (wanted < minimum) return minimum;
+    if (wanted > maximum) return maximum;
+    return _stepsAbove(((wanted - minimum).hundredths / step.hundredths).round());
+  }
+
+  Amount _stepsAbove(int steps) => Amount(minimum.hundredths + steps * step.hundredths);
+}
+
+class PageOf<T> {
+  PageOf(this.items, this.total);
+
+  final List<T> items;
+  final int total;
+}
+
+enum Sort { newest, cheapest, mostExpensive }
+
+/// What the buyer is looking for in the market.
+class Search {
+  const Search({this.text = '', this.category, this.region, this.minPrice, this.maxPrice, this.sort = Sort.newest});
+
+  final String text;
+  final Category? category;
+  final Region? region;
+  final Amount? minPrice;
+  final Amount? maxPrice;
+  final Sort sort;
+
+  bool get hasPrice => minPrice != null || maxPrice != null || sort != Sort.newest;
+  bool get isEmpty => text.isEmpty && category == null && region == null && !hasPrice;
+
+  Search withText(String text) => Search(
+      text: text, category: category, region: region, minPrice: minPrice, maxPrice: maxPrice, sort: sort);
+  Search withCategory(Category? category) => Search(
+      text: text, category: category, region: region, minPrice: minPrice, maxPrice: maxPrice, sort: sort);
+  Search withRegion(Region? region) => Search(
+      text: text, category: category, region: region, minPrice: minPrice, maxPrice: maxPrice, sort: sort);
+  Search withPrice(Amount? minPrice, Amount? maxPrice, Sort sort) => Search(
+      text: text, category: category, region: region, minPrice: minPrice, maxPrice: maxPrice, sort: sort);
+
+  Map<String, String> toQuery() => {
+        if (text.isNotEmpty) 'q': text,
+        if (category != null) 'category': category!.id,
+        if (region != null) 'region': region!.code,
+        if (minPrice != null) 'minPrice': '${minPrice!.toJson()}',
+        if (maxPrice != null) 'maxPrice': '${maxPrice!.toJson()}',
+        'sort': switch (sort) {
+          Sort.newest => 'NEWEST',
+          Sort.cheapest => 'CHEAPEST',
+          Sort.mostExpensive => 'MOST_EXPENSIVE',
+        },
+      };
+}
+
+class Profile {
+  Profile.from(Json json)
+      : phone = json['phone'],
+        name = json['name'],
+        language = json['language'];
+
+  final String phone;
+  final String? name;
+  final String language;
+}
+
+enum BusinessType {
+  shop('SHOP'),
+  restaurant('RESTAURANT'),
+  wholesaler('WHOLESALER'),
+  other('OTHER');
+
+  const BusinessType(this.code);
+
+  final String code;
+}
+
+class Business {
+  Business.from(Json json)
+      : id = json['id'],
+        name = json['name'],
+        type = BusinessType.values.firstWhere((type) => type.code == json['type']),
+        region = Region.of(json['region']),
+        address = json['address'];
+
+  final String id;
+  final String name;
+  final BusinessType type;
+  final Region region;
+  final String address;
+}
+
+enum DeliveryMethod {
+  pickup('PICKUP'),
+  farmerDelivery('FARMER_DELIVERY');
+
+  const DeliveryMethod(this.code);
+
+  final String code;
+}
+
+/// One status for the order and its delivery together, in the words people see.
+enum OrderStatus { waiting, accepted, readyForPickup, onTheWay, received, declined, cancelled, expired }
+
+class Order {
+  Order.from(Json json)
+      : id = json['id'],
+        productName = json['productName'],
+        quantity = Amount.of(json['quantityKg']),
+        pricePerKg = Amount.of(json['pricePerKg']),
+        total = Amount.of(json['total']),
+        createdAt = DateTime.parse(json['createdAt']).toLocal(),
+        answerBy = DateTime.parse(json['answerBy']).toLocal(),
+        businessName = json['business']['name'],
+        farmName = json['farm']['name'],
+        method = DeliveryMethod.values.firstWhere((method) => method.code == json['delivery']['method']),
+        pickupPlace = json['delivery']['pickupPlace'],
+        destination = json['delivery']['destination'],
+        contactName = json['contact']?['name'],
+        contactPhone = json['contact']?['phone'],
+        endReason = _endReason(json['history']),
+        status = _status(json['state'], json['delivery']['state']);
+
+  final String id;
+  final String productName;
+  final Amount quantity;
+  final Amount pricePerKg;
+  final Amount total;
+  final DateTime createdAt;
+  final DateTime answerBy;
+  final String businessName;
+  final String farmName;
+  final DeliveryMethod method;
+  final String? pickupPlace;
+  final String? destination;
+  final String? contactName;
+  final String? contactPhone;
+
+  /// Why the order was declined or cancelled, if somebody said.
+  final String? endReason;
+  final OrderStatus status;
+
+  bool get ended => status.index > OrderStatus.received.index;
+  bool get canCancel => !ended && status != OrderStatus.received;
+  bool get canReceive => canCancel && status != OrderStatus.waiting;
+
+  static OrderStatus _status(String state, String delivery) => switch (state) {
+        'PLACED' => OrderStatus.waiting,
+        'ACCEPTED' => switch (delivery) {
+            'READY_FOR_PICKUP' => OrderStatus.readyForPickup,
+            'ON_THE_WAY' => OrderStatus.onTheWay,
+            _ => OrderStatus.accepted,
+          },
+        'COMPLETED' => OrderStatus.received,
+        'DECLINED' => OrderStatus.declined,
+        'CANCELLED' => OrderStatus.cancelled,
+        'EXPIRED' => OrderStatus.expired,
+        _ => throw FormatException('Unknown order state', state),
+      };
+
+  static String? _endReason(List<dynamic>? history) => history
+      ?.where((event) => event['change'] == 'DECLINED' || event['change'] == 'CANCELLED')
+      .map((event) => event['reason'] as String?)
+      .firstOrNull;
+}
+
+class NewOrder {
+  const NewOrder({
+    required this.businessId,
+    required this.listingId,
+    required this.quantity,
+    required this.pricePerKg,
+    required this.method,
+    this.destination,
+  });
+
+  final String businessId;
+  final String listingId;
+  final Amount quantity;
+  final Amount pricePerKg;
+  final DeliveryMethod method;
+  final String? destination;
+
+  Json toJson() => {
+        'businessId': businessId,
+        'listingId': listingId,
+        'quantityKg': quantity.toJson(),
+        'pricePerKg': pricePerKg.toJson(),
+        'deliveryMethod': method.code,
+        'destination': destination,
+      };
+}
